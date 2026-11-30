@@ -1331,6 +1331,61 @@
     💬 WhatsApp Order
   </a>
 
+  <!-- Firebase SDK v13.4.0 Setup & Cloud Sync -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
+    import { getFirestore, collection, getDocs, setDoc, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBpZwmoGRkYYGNpzwLv1KxCSN7nznxIbOU",
+      authDomain: "buttmobileaccessories-c64a1.firebaseapp.com",
+      projectId: "buttmobileaccessories-c64a1",
+      storageBucket: "buttmobileaccessories-c64a1.firebasestorage.app",
+      messagingSenderId: "255789937538",
+      appId: "1:255789937538:web:6d70aa346a0da7bdb4159b",
+      measurementId: "G-BFP1DKWKL2"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+    const db = getFirestore(app);
+
+    window.bmFirebase = {
+      app,
+      analytics,
+      db,
+      async syncProductsFromCloud() {
+        try {
+          const snap = await getDocs(collection(db, "products"));
+          if (!snap.empty) {
+            const cloudList = [];
+            snap.forEach((d) => cloudList.push(d.data()));
+            window.setProductsFromCloud(cloudList);
+          }
+        } catch (err) {
+          console.warn("Firestore read fallback to localStorage:", err.message);
+        }
+      },
+      async saveProductToCloud(product) {
+        try {
+          await setDoc(doc(db, "products", product.id), product);
+        } catch (err) {
+          console.warn("Firestore write fallback to localStorage:", err.message);
+        }
+      },
+      async deleteProductFromCloud(id) {
+        try {
+          await deleteDoc(doc(db, "products", id));
+        } catch (err) {
+          console.warn("Firestore delete fallback to localStorage:", err.message);
+        }
+      }
+    };
+
+    window.bmFirebase.syncProductsFromCloud();
+  </script>
+
   <script>
     const WHATSAPP_NUMBER = "923028372072";
     const ADMIN_PIN = "1234";
@@ -1417,11 +1472,21 @@
       }
     ];
 
-    let products = JSON.parse(localStorage.getItem("bm_products_v1") || "null") || DEFAULT_PRODUCTS;
+    let products = JSON.parse(localStorage.getItem("bm_products_v1") || "null") || [...DEFAULT_PRODUCTS];
     let cart = JSON.parse(localStorage.getItem("bm_cart_v1") || "[]");
     let activeCategory = "All";
     let uploadedPhotos = [];
     let coverPhotoIndex = 0;
+
+    window.setProductsFromCloud = function(cloudList) {
+      if (!Array.isArray(cloudList) || !cloudList.length) return;
+      products = cloudList;
+      localStorage.setItem("bm_products_v1", JSON.stringify(products));
+      renderProducts();
+      if (document.getElementById("adminStudioView").style.display === "block") {
+        renderAdminList();
+      }
+    };
 
     // Click ripple effect
     document.addEventListener("click", (e) => {
@@ -1702,7 +1767,7 @@
         imgs = ["https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80"];
       }
 
-      products.unshift({
+      const newItem = {
         id: "p_" + Date.now(),
         title,
         category,
@@ -1713,9 +1778,13 @@
         stockPct: 90,
         desc,
         images: imgs
-      });
+      };
 
+      products.unshift(newItem);
       saveProducts();
+      if (window.bmFirebase) {
+        window.bmFirebase.saveProductToCloud(newItem);
+      }
       renderProducts();
       renderAdminList();
 
@@ -1732,6 +1801,9 @@
     function deleteProduct(id) {
       products = products.filter(p => p.id !== id);
       saveProducts();
+      if (window.bmFirebase) {
+        window.bmFirebase.deleteProductFromCloud(id);
+      }
       renderProducts();
       renderAdminList();
     }
