@@ -397,10 +397,10 @@
       background: var(--gold-grad);
       color: #09090b;
       border: none;
-      padding: 11px 22px;
+      padding: 10px 18px;
       border-radius: 10px;
       font-weight: 800;
-      font-size: 13px;
+      font-size: 12.5px;
       cursor: pointer;
       box-shadow: 0 4px 20px rgba(191, 149, 63, 0.45);
       transition: transform 0.2s;
@@ -808,7 +808,7 @@
 
     .gold-vault-modal {
       width: 100%;
-      max-width: 760px;
+      max-width: 820px;
       max-height: 92vh;
       overflow-y: auto;
       background: radial-gradient(circle at top right, #261c0b 0%, #0d0d14 48%, #07070b 100%);
@@ -836,7 +836,7 @@
       justify-content: space-between;
       padding-bottom: 14px;
       border-bottom: 1px solid rgba(252, 246, 186, 0.25);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .vault-badge {
       display: inline-flex;
@@ -850,6 +850,75 @@
       padding: 4px 10px;
       border-radius: 999px;
       margin-bottom: 4px;
+    }
+
+    /* Admin Tabs */
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(252, 246, 186, 0.18);
+      padding-bottom: 10px;
+    }
+    .admin-tab-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(252, 246, 186, 0.25);
+      color: #cbd5e1;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .admin-tab-btn.active {
+      background: var(--gold-grad);
+      color: #09090b;
+      border-color: #fff;
+    }
+
+    .admin-box-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(252, 246, 186, 0.22);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .admin-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 12px;
+      border: 1px solid rgba(252, 246, 186, 0.2);
+      background: rgba(10, 10, 16, 0.7);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .btn-edit-sm {
+      background: rgba(252, 246, 186, 0.14);
+      border: 1px solid #fcf6ba;
+      color: #fcf6ba;
+      border-radius: 6px;
+      padding: 5px 10px;
+      cursor: pointer;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .btn-del-sm {
+      background: #ef4444;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 5px 10px;
+      cursor: pointer;
+      font-size: 11.5px;
+      font-weight: 700;
     }
 
     .form-grid {
@@ -893,7 +962,7 @@
     .multi-upload-zone {
       border: 2px dashed rgba(252, 246, 186, 0.55);
       border-radius: 14px;
-      padding: 20px;
+      padding: 18px;
       text-align: center;
       background: linear-gradient(135deg, rgba(191, 149, 63, 0.08), rgba(248, 86, 6, 0.06));
       cursor: pointer;
@@ -1110,37 +1179,7 @@
     <!-- Hero Section -->
     <div class="hero-grid">
       <aside class="category-sidebar" id="desktopSidebar"></aside>
-
-      <div class="hero-slider" id="heroSlider">
-        <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1616348436168-de43ad0db179?auto=format&fit=crop&w=1200&q=80');">
-          <div class="slide-overlay"></div>
-          <div class="slide-content">
-            <span class="slide-tag">✨ Golden AI Flagship Deals</span>
-            <h2>Premium Smartphones &amp; Pro Accessories</h2>
-            <p>100% Original PTA Approved Phones, MagSafe Chargers, ANC Earbuds &amp; Luxury Cases with Fast Delivery Across Pakistan.</p>
-            <button class="cta-gold-btn" onclick="document.getElementById('flashSection').scrollIntoView()">Shop Flash Deals ⚡</button>
-          </div>
-        </div>
-        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1200&q=80');">
-          <div class="slide-overlay"></div>
-          <div class="slide-content">
-            <span class="slide-tag">🎧 Bass &amp; ANC Studio</span>
-            <h2>Ultra Wireless Earbuds &amp; Smart Watches</h2>
-            <p>Crystal clear calling, 40-hour battery backup, and AMOLED Smart Watches at wholesale prices.</p>
-            <button class="cta-gold-btn" onclick="filterByCategory('Audio & Earbuds')">Explore Audio 🎵</button>
-          </div>
-        </div>
-        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=1200&q=80');">
-          <div class="slide-overlay"></div>
-          <div class="slide-content">
-            <span class="slide-tag">⚡ 65W / 120W GaN Turbo</span>
-            <h2>Original Fast Chargers &amp; Power Banks</h2>
-            <p>Protect your battery health with genuine PD Type-C adapters, braided cables &amp; 20,000mAh power banks.</p>
-            <button class="cta-gold-btn" onclick="filterByCategory('Chargers & Cables')">View Chargers 🔌</button>
-          </div>
-        </div>
-        <div class="slider-dots" id="sliderDots"></div>
-      </div>
+      <div class="hero-slider" id="heroSlider"></div>
     </div>
 
     <!-- Flash Sale Bar -->
@@ -1198,9 +1237,7 @@
 
       <div class="footer-col">
         <h4>Official Payment Channels</h4>
-        <div class="bank-card-mini">🏦 <strong>MCB Islamic Bank</strong> — Direct Transfer Accepted</div>
-        <div class="bank-card-mini">💳 <strong>OPay Bank</strong> — Instant Digital Payment</div>
-        <div class="bank-card-mini">🚚 <strong>Cash on Delivery (COD)</strong> — All Over Pakistan</div>
+        <div id="footerBanksList"></div>
       </div>
     </div>
 
@@ -1244,7 +1281,7 @@
       <div class="vault-header">
         <div>
           <div class="vault-badge">👑 OWNER ADMIN VAULT</div>
-          <h3 class="gold-text" style="font-size: 20px;">Manage Store Products</h3>
+          <h3 class="gold-text" style="font-size: 20px;">Store Control Center</h3>
         </div>
         <button class="icon-pill-btn" onclick="closeAdminModal()">✕</button>
       </div>
@@ -1258,53 +1295,148 @@
       </div>
 
       <div id="adminStudioView" style="display:none;">
-        <div class="form-grid">
-          <div class="form-group">
-            <label>Product Title</label>
-            <input type="text" id="newProdTitle" class="gold-input" placeholder="e.g., iPhone 15 Pro Max PTA" />
+        <!-- Admin Section Tabs -->
+        <div class="admin-tabs">
+          <button class="admin-tab-btn active" id="tabProductsBtn" onclick="switchAdminTab('products')">📦 Products</button>
+          <button class="admin-tab-btn" id="tabBanksBtn" onclick="switchAdminTab('banks')">🏦 Bank Details</button>
+          <button class="admin-tab-btn" id="tabBannersBtn" onclick="switchAdminTab('banners')">🖼️ Banners</button>
+        </div>
+
+        <!-- 1. PRODUCTS MANAGER TAB -->
+        <div id="panelProducts">
+          <div class="admin-box-card">
+            <h4 id="prodFormHeading" style="color:#fcf6ba; margin-bottom:12px; font-size:14px;">➕ Add New Product</h4>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Product Title</label>
+                <input type="text" id="newProdTitle" class="gold-input" placeholder="e.g., iPhone 15 Pro Max PTA" />
+              </div>
+              <div class="form-group">
+                <label>Category</label>
+                <select id="newProdCat" class="gold-select">
+                  <option value="Smartphones">Smartphones</option>
+                  <option value="Audio & Earbuds">Audio &amp; Earbuds</option>
+                  <option value="Chargers & Cables">Chargers &amp; Cables</option>
+                  <option value="Smart Watches">Smart Watches</option>
+                  <option value="Cases & Protectors">Cases &amp; Protectors</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Sale Price (PKR)</label>
+                <input type="number" id="newProdPrice" class="gold-input" placeholder="e.g., 45000" />
+              </div>
+              <div class="form-group">
+                <label>Old Price (PKR - Optional)</label>
+                <input type="number" id="newProdOldPrice" class="gold-input" placeholder="e.g., 52000" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Description</label>
+              <textarea id="newProdDesc" rows="2" class="gold-textarea" placeholder="Key specs, warranty, condition..."></textarea>
+            </div>
+
+            <input type="file" id="multiPhotoInput" accept="image/*" multiple style="display:none;" onchange="handlePhotoFiles(this.files)" />
+            <div class="multi-upload-zone" onclick="document.getElementById('multiPhotoInput').click()">
+              <div style="font-size:13.5px; font-weight:800; color:#fcf6ba;">📸 Click to Upload Product Photos (Multiple Supported)</div>
+              <div style="font-size:11.5px; color:#94a3b8; margin-top:4px;">Star (★) sets cover photo</div>
+            </div>
+
+            <div class="preview-strip" id="photoPreviewStrip"></div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="cta-gold-btn" id="saveProdBtn" onclick="saveProductForm()">💾 Save Product</button>
+              <button class="icon-pill-btn" id="cancelProdEditBtn" style="display:none;" onclick="cancelProductEdit()">Cancel Edit</button>
+              <button class="icon-pill-btn" onclick="resetDemoProducts()">↺ Reset Default Items</button>
+            </div>
           </div>
-          <div class="form-group">
-            <label>Category</label>
-            <select id="newProdCat" class="gold-select">
-              <option value="Smartphones">Smartphones</option>
-              <option value="Audio & Earbuds">Audio &amp; Earbuds</option>
-              <option value="Chargers & Cables">Chargers &amp; Cables</option>
-              <option value="Smart Watches">Smart Watches</option>
-              <option value="Cases & Protectors">Cases &amp; Protectors</option>
-            </select>
+
+          <div id="adminProductList"></div>
+        </div>
+
+        <!-- 2. BANK DETAILS MANAGER TAB -->
+        <div id="panelBanks" style="display:none;">
+          <div class="admin-box-card">
+            <h4 id="bankFormHeading" style="color:#fcf6ba; margin-bottom:12px; font-size:14px;">➕ Add / Edit Bank or Payment Detail</h4>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Bank / Payment Title</label>
+                <input type="text" id="bankTitleInput" class="gold-input" placeholder="e.g., MCB Islamic Bank" />
+              </div>
+              <div class="form-group">
+                <label>Account Title / IBAN / Details</label>
+                <input type="text" id="bankDetailInput" class="gold-input" placeholder="e.g., 0000-1234-5678 • Butt Mobile" />
+              </div>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="cta-gold-btn" onclick="saveBankForm()">💾 Save Bank Detail</button>
+              <button class="icon-pill-btn" id="cancelBankEditBtn" style="display:none;" onclick="cancelBankEdit()">Cancel Edit</button>
+            </div>
           </div>
+
+          <div id="adminBankList"></div>
         </div>
 
-        <div class="form-grid">
-          <div class="form-group">
-            <label>Sale Price (PKR)</label>
-            <input type="number" id="newProdPrice" class="gold-input" placeholder="e.g., 45000" />
+        <!-- 3. BANNERS MANAGER TAB -->
+        <div id="panelBanners" style="display:none;">
+          <div class="admin-box-card">
+            <h4 id="bannerFormHeading" style="color:#fcf6ba; margin-bottom:12px; font-size:14px;">➕ Add / Edit Hero Banner</h4>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Top Tag Badge</label>
+                <input type="text" id="bannerTagInput" class="gold-input" placeholder="e.g., ✨ Golden AI Flagship Deals" />
+              </div>
+              <div class="form-group">
+                <label>Banner Heading</label>
+                <input type="text" id="bannerTitleInput" class="gold-input" placeholder="e.g., Premium Smartphones & Pro Accessories" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Banner Subtitle / Description</label>
+              <textarea id="bannerDescInput" rows="2" class="gold-textarea" placeholder="Short promo message..."></textarea>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Button Text</label>
+                <input type="text" id="bannerBtnTextInput" class="gold-input" placeholder="e.g., Shop Flash Deals ⚡" />
+              </div>
+              <div class="form-group">
+                <label>Target Category on Click</label>
+                <select id="bannerTargetCatInput" class="gold-select">
+                  <option value="All">All Products</option>
+                  <option value="Smartphones">Smartphones</option>
+                  <option value="Audio & Earbuds">Audio &amp; Earbuds</option>
+                  <option value="Chargers & Cables">Chargers &amp; Cables</option>
+                  <option value="Smart Watches">Smart Watches</option>
+                  <option value="Cases & Protectors">Cases &amp; Protectors</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Background Image URL</label>
+                <input type="text" id="bannerImgUrlInput" class="gold-input" placeholder="https://..." />
+              </div>
+              <div class="form-group">
+                <label>Or Upload Banner Image</label>
+                <input type="file" id="bannerFileInput" accept="image/*" class="gold-input" onchange="handleBannerFile(this.files)" />
+              </div>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="cta-gold-btn" onclick="saveBannerForm()">💾 Save Banner</button>
+              <button class="icon-pill-btn" id="cancelBannerEditBtn" style="display:none;" onclick="cancelBannerEdit()">Cancel Edit</button>
+            </div>
           </div>
-          <div class="form-group">
-            <label>Old Price (PKR - Optional)</label>
-            <input type="number" id="newProdOldPrice" class="gold-input" placeholder="e.g., 52000" />
-          </div>
+
+          <div id="adminBannerList"></div>
         </div>
-
-        <div class="form-group">
-          <label>Description</label>
-          <textarea id="newProdDesc" rows="2" class="gold-textarea" placeholder="Key specs, warranty, condition..."></textarea>
-        </div>
-
-        <input type="file" id="multiPhotoInput" accept="image/*" multiple style="display:none;" onchange="handlePhotoFiles(this.files)" />
-        <div class="multi-upload-zone" onclick="document.getElementById('multiPhotoInput').click()">
-          <div style="font-size:14px; font-weight:800; color:#fcf6ba;">📸 Click to Upload Product Photos (Multiple Supported)</div>
-          <div style="font-size:12px; color:#94a3b8; margin-top:4px;">First or starred photo acts as cover</div>
-        </div>
-
-        <div class="preview-strip" id="photoPreviewStrip"></div>
-
-        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px;">
-          <button class="cta-gold-btn" onclick="saveNewProduct()">➕ Publish Product</button>
-          <button class="icon-pill-btn" onclick="resetDemoProducts()">↺ Reset Default Items</button>
-        </div>
-
-        <div id="adminProductList"></div>
       </div>
     </div>
   </div>
@@ -1355,35 +1487,57 @@
       app,
       analytics,
       db,
-      async syncProductsFromCloud() {
+      async syncAllFromCloud() {
         try {
-          const snap = await getDocs(collection(db, "products"));
-          if (!snap.empty) {
-            const cloudList = [];
-            snap.forEach((d) => cloudList.push(d.data()));
-            window.setProductsFromCloud(cloudList);
+          const prodSnap = await getDocs(collection(db, "products"));
+          if (!prodSnap.empty) {
+            const list = [];
+            prodSnap.forEach((d) => list.push(d.data()));
+            window.setProductsFromCloud(list);
           }
         } catch (err) {
-          console.warn("Firestore read fallback to localStorage:", err.message);
+          console.warn("Firestore products sync fallback:", err.message);
+        }
+
+        try {
+          const bankSnap = await getDocs(collection(db, "banks"));
+          if (!bankSnap.empty) {
+            const list = [];
+            bankSnap.forEach((d) => list.push(d.data()));
+            window.setBanksFromCloud(list);
+          }
+        } catch (err) {
+          console.warn("Firestore banks sync fallback:", err.message);
+        }
+
+        try {
+          const bannerSnap = await getDocs(collection(db, "banners"));
+          if (!bannerSnap.empty) {
+            const list = [];
+            bannerSnap.forEach((d) => list.push(d.data()));
+            window.setBannersFromCloud(list);
+          }
+        } catch (err) {
+          console.warn("Firestore banners sync fallback:", err.message);
         }
       },
-      async saveProductToCloud(product) {
+      async saveDoc(colName, item) {
         try {
-          await setDoc(doc(db, "products", product.id), product);
+          await setDoc(doc(db, colName, item.id), item);
         } catch (err) {
-          console.warn("Firestore write fallback to localStorage:", err.message);
+          console.warn(`Firestore save (${colName}) fallback:`, err.message);
         }
       },
-      async deleteProductFromCloud(id) {
+      async deleteDocById(colName, id) {
         try {
-          await deleteDoc(doc(db, "products", id));
+          await deleteDoc(doc(db, colName, id));
         } catch (err) {
-          console.warn("Firestore delete fallback to localStorage:", err.message);
+          console.warn(`Firestore delete (${colName}) fallback:`, err.message);
         }
       }
     };
 
-    window.bmFirebase.syncProductsFromCloud();
+    window.bmFirebase.syncAllFromCloud();
   </script>
 
   <script>
@@ -1472,23 +1626,79 @@
       }
     ];
 
+    const DEFAULT_BANKS = [
+      { id: "b1", title: "MCB Islamic Bank", detail: "Direct Bank Transfer Accepted" },
+      { id: "b2", title: "OPay Bank", detail: "Instant Digital Payment Accepted" },
+      { id: "b3", title: "Cash on Delivery (COD)", detail: "Available All Over Pakistan" }
+    ];
+
+    const DEFAULT_BANNERS = [
+      {
+        id: "bn1",
+        tag: "✨ Golden AI Flagship Deals",
+        title: "Premium Smartphones & Pro Accessories",
+        desc: "100% Original PTA Approved Phones, MagSafe Chargers, ANC Earbuds & Luxury Cases with Fast Delivery Across Pakistan.",
+        btnText: "Explore Smartphones 📱",
+        targetCat: "Smartphones",
+        image: "https://images.unsplash.com/photo-1616348436168-de43ad0db179?auto=format&fit=crop&w=1200&q=80"
+      },
+      {
+        id: "bn2",
+        tag: "🎧 Bass & ANC Studio",
+        title: "Ultra Wireless Earbuds & Smart Watches",
+        desc: "Crystal clear calling, 40-hour battery backup, and AMOLED Smart Watches at wholesale prices.",
+        btnText: "Explore Audio 🎵",
+        targetCat: "Audio & Earbuds",
+        image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1200&q=80"
+      },
+      {
+        id: "bn3",
+        tag: "⚡ 65W / 120W GaN Turbo",
+        title: "Original Fast Chargers & Power Banks",
+        desc: "Protect your battery health with genuine PD Type-C adapters, braided cables & 20,000mAh power banks.",
+        btnText: "View Chargers 🔌",
+        targetCat: "Chargers & Cables",
+        image: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=1200&q=80"
+      }
+    ];
+
     let products = JSON.parse(localStorage.getItem("bm_products_v1") || "null") || [...DEFAULT_PRODUCTS];
+    let banks = JSON.parse(localStorage.getItem("bm_banks_v1") || "null") || [...DEFAULT_BANKS];
+    let banners = JSON.parse(localStorage.getItem("bm_banners_v1") || "null") || [...DEFAULT_BANNERS];
     let cart = JSON.parse(localStorage.getItem("bm_cart_v1") || "[]");
+
     let activeCategory = "All";
     let uploadedPhotos = [];
     let coverPhotoIndex = 0;
+    let editingProductId = null;
+    let editingBankId = null;
+    let editingBannerId = null;
+    let uploadedBannerDataUrl = "";
+    let slideIdx = 0;
 
-    window.setProductsFromCloud = function(cloudList) {
-      if (!Array.isArray(cloudList) || !cloudList.length) return;
-      products = cloudList;
+    window.setProductsFromCloud = function(list) {
+      if (!Array.isArray(list) || !list.length) return;
+      products = list;
       localStorage.setItem("bm_products_v1", JSON.stringify(products));
       renderProducts();
-      if (document.getElementById("adminStudioView").style.display === "block") {
-        renderAdminList();
-      }
+      if (isAdminUnlocked()) renderAdminProducts();
+    };
+    window.setBanksFromCloud = function(list) {
+      if (!Array.isArray(list) || !list.length) return;
+      banks = list;
+      localStorage.setItem("bm_banks_v1", JSON.stringify(banks));
+      renderFooterBanks();
+      if (isAdminUnlocked()) renderAdminBanks();
+    };
+    window.setBannersFromCloud = function(list) {
+      if (!Array.isArray(list) || !list.length) return;
+      banners = list;
+      localStorage.setItem("bm_banners_v1", JSON.stringify(banners));
+      renderHeroSlider();
+      if (isAdminUnlocked()) renderAdminBanners();
     };
 
-    // Click ripple effect
+    // Click ripple
     document.addEventListener("click", (e) => {
       const dot = document.createElement("div");
       dot.className = "ripple-dot";
@@ -1498,8 +1708,10 @@
       setTimeout(() => dot.remove(), 650);
     });
 
-    function saveProducts() {
+    function saveAllStorage() {
       localStorage.setItem("bm_products_v1", JSON.stringify(products));
+      localStorage.setItem("bm_banks_v1", JSON.stringify(banks));
+      localStorage.setItem("bm_banners_v1", JSON.stringify(banners));
     }
     function saveCart() {
       localStorage.setItem("bm_cart_v1", JSON.stringify(cart));
@@ -1508,7 +1720,11 @@
     function formatPKR(num) {
       return "PKR " + Number(num || 0).toLocaleString("en-US");
     }
+    function isAdminUnlocked() {
+      return document.getElementById("adminStudioView").style.display === "block";
+    }
 
+    // Categories & Slider
     function renderCategories() {
       const sidebar = document.getElementById("desktopSidebar");
       const pills = document.getElementById("mobilePills");
@@ -1534,6 +1750,52 @@
       renderProducts();
     }
 
+    function renderHeroSlider() {
+      const slider = document.getElementById("heroSlider");
+      const list = banners.length ? banners : DEFAULT_BANNERS;
+      if (slideIdx >= list.length) slideIdx = 0;
+
+      slider.innerHTML =
+        list.map((b, i) => `
+          <div class="slide ${i === slideIdx ? "active" : ""}" style="background-image: url('${b.image || DEFAULT_BANNERS[0].image}');">
+            <div class="slide-overlay"></div>
+            <div class="slide-content">
+              <span class="slide-tag">${b.tag || "✨ Featured Deal"}</span>
+              <h2>${b.title || "Butt Mobile & Accessories"}</h2>
+              <p>${b.desc || ""}</p>
+              <button class="cta-gold-btn" onclick="filterByCategory('${b.targetCat || "All"}')">${b.btnText || "Shop Now ⚡"}</button>
+            </div>
+          </div>
+        `).join("") +
+        `<div class="slider-dots" id="sliderDots">${
+          list.map((_, i) => `<div class="dot ${i === slideIdx ? "active" : ""}" onclick="goSlide(${i})"></div>`).join("")
+        }</div>`;
+    }
+
+    function goSlide(idx) {
+      const list = banners.length ? banners : DEFAULT_BANNERS;
+      slideIdx = idx % list.length;
+      const slides = document.querySelectorAll("#heroSlider .slide");
+      const dots = document.querySelectorAll("#sliderDots .dot");
+      slides.forEach((s, i) => s.classList.toggle("active", i === slideIdx));
+      dots.forEach((d, i) => d.classList.toggle("active", i === slideIdx));
+    }
+
+    setInterval(() => {
+      const list = banners.length ? banners : DEFAULT_BANNERS;
+      if (list.length > 1) goSlide((slideIdx + 1) % list.length);
+    }, 4500);
+
+    // Footer Banks
+    function renderFooterBanks() {
+      const wrap = document.getElementById("footerBanksList");
+      const list = banks.length ? banks : DEFAULT_BANKS;
+      wrap.innerHTML = list.map(b => `
+        <div class="bank-card-mini">🏦 <strong>${b.title}</strong> — ${b.detail}</div>
+      `).join("");
+    }
+
+    // Products Grid
     function renderProducts() {
       const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
       const filtered = products.filter(p => {
@@ -1590,21 +1852,13 @@
       }).join("");
     }
 
+    // Cart & WhatsApp
     function addToCart(id) {
       const prod = products.find(x => x.id === id);
       if (!prod) return;
       const existing = cart.find(x => x.id === id);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({
-          id: prod.id,
-          title: prod.title,
-          price: prod.price,
-          image: (prod.images && prod.images[0]) || "",
-          qty: 1
-        });
-      }
+      if (existing) existing.qty += 1;
+      else cart.push({ id: prod.id, title: prod.title, price: prod.price, image: (prod.images && prod.images[0]) || "", qty: 1 });
       saveCart();
       renderCartItems();
       showToast(`🛒 "${prod.title}" cart mein add ho gaya!`);
@@ -1614,9 +1868,7 @@
       const item = cart.find(x => x.id === id);
       if (!item) return;
       item.qty += delta;
-      if (item.qty <= 0) {
-        cart = cart.filter(x => x.id !== id);
-      }
+      if (item.qty <= 0) cart = cart.filter(x => x.id !== id);
       saveCart();
       renderCartItems();
     }
@@ -1634,7 +1886,6 @@
         document.getElementById("cartTotalPrice").textContent = formatPKR(0);
         return;
       }
-
       let total = 0;
       list.innerHTML = cart.map(item => {
         total += item.price * item.qty;
@@ -1653,7 +1904,6 @@
           </div>
         `;
       }).join("");
-
       document.getElementById("cartTotalPrice").textContent = formatPKR(total);
     }
 
@@ -1677,6 +1927,7 @@
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
     }
 
+    // Detail Modal
     function openDetailModal(id) {
       const p = products.find(x => x.id === id);
       if (!p) return;
@@ -1707,7 +1958,7 @@
       document.getElementById("detailModal").classList.remove("open");
     }
 
-    // Admin Vault
+    // ADMIN VAULT
     function openAdminGate() {
       document.getElementById("adminModal").classList.add("open");
     }
@@ -1719,12 +1970,27 @@
       if (pin === ADMIN_PIN) {
         document.getElementById("adminLockView").style.display = "none";
         document.getElementById("adminStudioView").style.display = "block";
-        renderAdminList();
+        switchAdminTab("products");
       } else {
         alert("Ghalat PIN!");
       }
     }
 
+    function switchAdminTab(tab) {
+      document.getElementById("panelProducts").style.display = tab === "products" ? "block" : "none";
+      document.getElementById("panelBanks").style.display = tab === "banks" ? "block" : "none";
+      document.getElementById("panelBanners").style.display = tab === "banners" ? "block" : "none";
+
+      document.getElementById("tabProductsBtn").classList.toggle("active", tab === "products");
+      document.getElementById("tabBanksBtn").classList.toggle("active", tab === "banks");
+      document.getElementById("tabBannersBtn").classList.toggle("active", tab === "banners");
+
+      if (tab === "products") renderAdminProducts();
+      if (tab === "banks") renderAdminBanks();
+      if (tab === "banners") renderAdminBanners();
+    }
+
+    // --- ADMIN: PRODUCTS ADD / EDIT / DELETE / SAVE ---
     function handlePhotoFiles(files) {
       Array.from(files || []).forEach(file => {
         const reader = new FileReader();
@@ -1747,16 +2013,43 @@
       `).join("");
     }
 
-    function saveNewProduct() {
+    function startEditProduct(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      editingProductId = p.id;
+      document.getElementById("prodFormHeading").textContent = "✏️ Edit Product";
+      document.getElementById("newProdTitle").value = p.title;
+      document.getElementById("newProdCat").value = p.category;
+      document.getElementById("newProdPrice").value = p.price;
+      document.getElementById("newProdOldPrice").value = p.oldPrice || "";
+      document.getElementById("newProdDesc").value = p.desc || "";
+      uploadedPhotos = Array.isArray(p.images) ? [...p.images] : [];
+      coverPhotoIndex = 0;
+      renderPhotoPreviews();
+      document.getElementById("cancelProdEditBtn").style.display = "inline-flex";
+    }
+
+    function cancelProductEdit() {
+      editingProductId = null;
+      document.getElementById("prodFormHeading").textContent = "➕ Add New Product";
+      document.getElementById("newProdTitle").value = "";
+      document.getElementById("newProdPrice").value = "";
+      document.getElementById("newProdOldPrice").value = "";
+      document.getElementById("newProdDesc").value = "";
+      uploadedPhotos = [];
+      coverPhotoIndex = 0;
+      renderPhotoPreviews();
+      document.getElementById("cancelProdEditBtn").style.display = "none";
+    }
+
+    function saveProductForm() {
       const title = document.getElementById("newProdTitle").value.trim();
       const category = document.getElementById("newProdCat").value;
       const price = Number(document.getElementById("newProdPrice").value);
       const oldPrice = Number(document.getElementById("newProdOldPrice").value) || 0;
       const desc = document.getElementById("newProdDesc").value.trim() || "Original quality product from Butt Mobile & Accessories.";
 
-      if (!title || !price) {
-        return alert("Baraye meharbani Product Title aur Price likhein.");
-      }
+      if (!title || !price) return alert("Baraye meharbani Product Title aur Price likhein.");
 
       let imgs = [...uploadedPhotos];
       if (imgs.length && coverPhotoIndex > 0) {
@@ -1767,101 +2060,267 @@
         imgs = ["https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80"];
       }
 
-      const newItem = {
-        id: "p_" + Date.now(),
-        title,
-        category,
-        price,
-        oldPrice,
-        rating: "5.0",
-        sold: 1,
-        stockPct: 90,
-        desc,
-        images: imgs
-      };
-
-      products.unshift(newItem);
-      saveProducts();
-      if (window.bmFirebase) {
-        window.bmFirebase.saveProductToCloud(newItem);
+      if (editingProductId) {
+        const idx = products.findIndex(x => x.id === editingProductId);
+        if (idx !== -1) {
+          products[idx] = { ...products[idx], title, category, price, oldPrice, desc, images: imgs };
+          saveAllStorage();
+          if (window.bmFirebase) window.bmFirebase.saveDoc("products", products[idx]);
+          showToast("✅ Product update ho kar save ho gaya!");
+        }
+      } else {
+        const newItem = {
+          id: "p_" + Date.now(),
+          title,
+          category,
+          price,
+          oldPrice,
+          rating: "5.0",
+          sold: 1,
+          stockPct: 90,
+          desc,
+          images: imgs
+        };
+        products.unshift(newItem);
+        saveAllStorage();
+        if (window.bmFirebase) window.bmFirebase.saveDoc("products", newItem);
+        showToast("✅ Naya product save ho gaya!");
       }
-      renderProducts();
-      renderAdminList();
 
-      document.getElementById("newProdTitle").value = "";
-      document.getElementById("newProdPrice").value = "";
-      document.getElementById("newProdOldPrice").value = "";
-      document.getElementById("newProdDesc").value = "";
-      uploadedPhotos = [];
-      coverPhotoIndex = 0;
-      renderPhotoPreviews();
-      showToast("✅ Naya product publish ho gaya!");
+      cancelProductEdit();
+      renderProducts();
+      renderAdminProducts();
     }
 
     function deleteProduct(id) {
       products = products.filter(p => p.id !== id);
-      saveProducts();
-      if (window.bmFirebase) {
-        window.bmFirebase.deleteProductFromCloud(id);
-      }
+      saveAllStorage();
+      if (window.bmFirebase) window.bmFirebase.deleteDocById("products", id);
+      if (editingProductId === id) cancelProductEdit();
       renderProducts();
-      renderAdminList();
+      renderAdminProducts();
+      showToast("🗑️ Product delete ho gaya.");
     }
 
     function resetDemoProducts() {
       products = [...DEFAULT_PRODUCTS];
-      saveProducts();
+      saveAllStorage();
+      cancelProductEdit();
       renderProducts();
-      renderAdminList();
+      renderAdminProducts();
       showToast("↺ Default products restore ho gaye.");
     }
 
-    function renderAdminList() {
+    function renderAdminProducts() {
       const wrap = document.getElementById("adminProductList");
-      wrap.innerHTML = `<h4 style="color:#fcf6ba; margin-bottom:10px; font-size:14px;">Published Products (${products.length})</h4>` +
+      wrap.innerHTML = `<h4 style="color:#fcf6ba; margin-bottom:10px; font-size:14px;">Saved Products (${products.length})</h4>` +
         products.map(p => `
-          <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 12px; border:1px solid rgba(252,246,186,0.2); border-radius:8px; margin-bottom:8px; font-size:13px;">
-            <span><strong>${p.title}</strong> — ${formatPKR(p.price)}</span>
-            <button style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:4px 9px; cursor:pointer; font-size:11px; font-weight:700;" onclick="deleteProduct('${p.id}')">Delete</button>
+          <div class="admin-item-row">
+            <div>
+              <strong>${p.title}</strong> <span style="color:#bf953f;">(${p.category})</span><br/>
+              <span style="color:#f85606; font-weight:700;">${formatPKR(p.price)}</span>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button class="btn-edit-sm" onclick="startEditProduct('${p.id}')">✏️ Edit</button>
+              <button class="btn-del-sm" onclick="deleteProduct('${p.id}')">Delete</button>
+            </div>
           </div>
         `).join("");
     }
 
-    // Slider & Countdown
-    let slideIdx = 0;
-    function initSlider() {
-      const slides = document.querySelectorAll("#heroSlider .slide");
-      const dots = document.getElementById("sliderDots");
-      dots.innerHTML = Array.from(slides).map((_, i) =>
-        `<div class="dot ${i === 0 ? "active" : ""}" onclick="goSlide(${i})"></div>`
-      ).join("");
-      setInterval(() => goSlide((slideIdx + 1) % slides.length), 4500);
-    }
-    function goSlide(idx) {
-      const slides = document.querySelectorAll("#heroSlider .slide");
-      const dots = document.querySelectorAll("#sliderDots .dot");
-      slides[slideIdx].classList.remove("active");
-      dots[slideIdx]?.classList.remove("active");
-      slideIdx = idx;
-      slides[slideIdx].classList.add("active");
-      dots[slideIdx]?.classList.add("active");
+    // --- ADMIN: BANK DETAILS ADD / EDIT / DELETE / SAVE ---
+    function startEditBank(id) {
+      const b = banks.find(x => x.id === id);
+      if (!b) return;
+      editingBankId = b.id;
+      document.getElementById("bankFormHeading").textContent = "✏️ Edit Bank Detail";
+      document.getElementById("bankTitleInput").value = b.title;
+      document.getElementById("bankDetailInput").value = b.detail;
+      document.getElementById("cancelBankEditBtn").style.display = "inline-flex";
     }
 
+    function cancelBankEdit() {
+      editingBankId = null;
+      document.getElementById("bankFormHeading").textContent = "➕ Add / Edit Bank or Payment Detail";
+      document.getElementById("bankTitleInput").value = "";
+      document.getElementById("bankDetailInput").value = "";
+      document.getElementById("cancelBankEditBtn").style.display = "none";
+    }
+
+    function saveBankForm() {
+      const title = document.getElementById("bankTitleInput").value.trim();
+      const detail = document.getElementById("bankDetailInput").value.trim();
+      if (!title || !detail) return alert("Baraye meharbani Bank ka naam aur detail likhein.");
+
+      if (editingBankId) {
+        const idx = banks.findIndex(x => x.id === editingBankId);
+        if (idx !== -1) {
+          banks[idx] = { ...banks[idx], title, detail };
+          saveAllStorage();
+          if (window.bmFirebase) window.bmFirebase.saveDoc("banks", banks[idx]);
+          showToast("✅ Bank detail update ho kar save ho gayi!");
+        }
+      } else {
+        const item = { id: "b_" + Date.now(), title, detail };
+        banks.push(item);
+        saveAllStorage();
+        if (window.bmFirebase) window.bmFirebase.saveDoc("banks", item);
+        showToast("✅ Nayi bank detail save ho gayi!");
+      }
+
+      cancelBankEdit();
+      renderFooterBanks();
+      renderAdminBanks();
+    }
+
+    function deleteBank(id) {
+      banks = banks.filter(b => b.id !== id);
+      saveAllStorage();
+      if (window.bmFirebase) window.bmFirebase.deleteDocById("banks", id);
+      if (editingBankId === id) cancelBankEdit();
+      renderFooterBanks();
+      renderAdminBanks();
+      showToast("🗑️ Bank detail delete ho gayi.");
+    }
+
+    function renderAdminBanks() {
+      const wrap = document.getElementById("adminBankList");
+      wrap.innerHTML = `<h4 style="color:#fcf6ba; margin-bottom:10px; font-size:14px;">Saved Payment Channels (${banks.length})</h4>` +
+        banks.map(b => `
+          <div class="admin-item-row">
+            <div>
+              <strong>${b.title}</strong> — <span style="color:#cbd5e1;">${b.detail}</span>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button class="btn-edit-sm" onclick="startEditBank('${b.id}')">✏️ Edit</button>
+              <button class="btn-del-sm" onclick="deleteBank('${b.id}')">Delete</button>
+            </div>
+          </div>
+        `).join("");
+    }
+
+    // --- ADMIN: BANNERS ADD / EDIT / DELETE / SAVE ---
+    function handleBannerFile(files) {
+      const file = files && files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        uploadedBannerDataUrl = e.target.result;
+        document.getElementById("bannerImgUrlInput").value = "[Uploaded Image Selected]";
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function startEditBanner(id) {
+      const b = banners.find(x => x.id === id);
+      if (!b) return;
+      editingBannerId = b.id;
+      uploadedBannerDataUrl = "";
+      document.getElementById("bannerFormHeading").textContent = "✏️ Edit Hero Banner";
+      document.getElementById("bannerTagInput").value = b.tag || "";
+      document.getElementById("bannerTitleInput").value = b.title || "";
+      document.getElementById("bannerDescInput").value = b.desc || "";
+      document.getElementById("bannerBtnTextInput").value = b.btnText || "";
+      document.getElementById("bannerTargetCatInput").value = b.targetCat || "All";
+      document.getElementById("bannerImgUrlInput").value = b.image || "";
+      document.getElementById("cancelBannerEditBtn").style.display = "inline-flex";
+    }
+
+    function cancelBannerEdit() {
+      editingBannerId = null;
+      uploadedBannerDataUrl = "";
+      document.getElementById("bannerFormHeading").textContent = "➕ Add / Edit Hero Banner";
+      document.getElementById("bannerTagInput").value = "";
+      document.getElementById("bannerTitleInput").value = "";
+      document.getElementById("bannerDescInput").value = "";
+      document.getElementById("bannerBtnTextInput").value = "";
+      document.getElementById("bannerTargetCatInput").value = "All";
+      document.getElementById("bannerImgUrlInput").value = "";
+      document.getElementById("bannerFileInput").value = "";
+      document.getElementById("cancelBannerEditBtn").style.display = "none";
+    }
+
+    function saveBannerForm() {
+      const tag = document.getElementById("bannerTagInput").value.trim() || "✨ Special Offer";
+      const title = document.getElementById("bannerTitleInput").value.trim();
+      const desc = document.getElementById("bannerDescInput").value.trim();
+      const btnText = document.getElementById("bannerBtnTextInput").value.trim() || "Shop Now ⚡";
+      const targetCat = document.getElementById("bannerTargetCatInput").value;
+      const typedUrl = document.getElementById("bannerImgUrlInput").value.trim();
+
+      if (!title) return alert("Baraye meharbani Banner Heading likhein.");
+
+      let image = DEFAULT_BANNERS[0].image;
+      if (uploadedBannerDataUrl) {
+        image = uploadedBannerDataUrl;
+      } else if (typedUrl && typedUrl !== "[Uploaded Image Selected]") {
+        image = typedUrl;
+      } else if (editingBannerId) {
+        const existing = banners.find(x => x.id === editingBannerId);
+        if (existing && existing.image) image = existing.image;
+      }
+
+      if (editingBannerId) {
+        const idx = banners.findIndex(x => x.id === editingBannerId);
+        if (idx !== -1) {
+          banners[idx] = { ...banners[idx], tag, title, desc, btnText, targetCat, image };
+          saveAllStorage();
+          if (window.bmFirebase) window.bmFirebase.saveDoc("banners", banners[idx]);
+          showToast("✅ Banner update ho kar save ho gaya!");
+        }
+      } else {
+        const item = { id: "bn_" + Date.now(), tag, title, desc, btnText, targetCat, image };
+        banners.push(item);
+        saveAllStorage();
+        if (window.bmFirebase) window.bmFirebase.saveDoc("banners", item);
+        showToast("✅ Naya banner save ho gaya!");
+      }
+
+      cancelBannerEdit();
+      renderHeroSlider();
+      renderAdminBanners();
+    }
+
+    function deleteBanner(id) {
+      if (banners.length <= 1) return alert("Kam az kam aik banner rakhna zaroori hai.");
+      banners = banners.filter(b => b.id !== id);
+      saveAllStorage();
+      if (window.bmFirebase) window.bmFirebase.deleteDocById("banners", id);
+      if (editingBannerId === id) cancelBannerEdit();
+      renderHeroSlider();
+      renderAdminBanners();
+      showToast("🗑️ Banner delete ho gaya.");
+    }
+
+    function renderAdminBanners() {
+      const wrap = document.getElementById("adminBannerList");
+      wrap.innerHTML = `<h4 style="color:#fcf6ba; margin-bottom:10px; font-size:14px;">Active Hero Banners (${banners.length})</h4>` +
+        banners.map(b => `
+          <div class="admin-item-row">
+            <div>
+              <strong>${b.title}</strong> <span style="color:#bf953f;">(${b.targetCat || "All"})</span><br/>
+              <span style="font-size:11.5px; color:#94a3b8;">${b.tag || ""}</span>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button class="btn-edit-sm" onclick="startEditBanner('${b.id}')">✏️ Edit</button>
+              <button class="btn-del-sm" onclick="deleteBanner('${b.id}')">Delete</button>
+            </div>
+          </div>
+        `).join("");
+    }
+
+    // Countdown, Spin & Toast
     function startCountdown() {
       let totalSec = 5 * 3600 + 42 * 60 + 19;
       setInterval(() => {
         if (totalSec <= 0) totalSec = 86400;
         totalSec--;
-        const h = String(Math.floor(totalSec / 3600)).padStart(2, "0");
-        const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
-        const s = String(totalSec % 60).padStart(2, "0");
-        document.getElementById("cdHours").textContent = h;
-        document.getElementById("cdMins").textContent = m;
-        document.getElementById("cdSecs").textContent = s;
+        document.getElementById("cdHours").textContent = String(Math.floor(totalSec / 3600)).padStart(2, "0");
+        document.getElementById("cdMins").textContent = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+        document.getElementById("cdSecs").textContent = String(totalSec % 60).padStart(2, "0");
       }, 1000);
     }
 
-    // Spin & Toast
     function openSpinModal() { document.getElementById("spinModal").classList.add("open"); }
     function closeSpinModal() { document.getElementById("spinModal").classList.remove("open"); }
     function runLuckySpin() {
@@ -1871,8 +2330,7 @@
         "🎧 Free Cable on Order above PKR 5,000!",
         "🔥 10% Accessories Discount: BUTT10"
       ];
-      const pick = prizes[Math.floor(Math.random() * prizes.length)];
-      document.getElementById("spinResultBox").textContent = pick;
+      document.getElementById("spinResultBox").textContent = prizes[Math.floor(Math.random() * prizes.length)];
     }
 
     function showToast(msg) {
@@ -1884,9 +2342,10 @@
 
     // Init
     renderCategories();
+    renderHeroSlider();
+    renderFooterBanks();
     renderProducts();
     updateCartBadge();
-    initSlider();
     startCountdown();
   </script>
 </body>
