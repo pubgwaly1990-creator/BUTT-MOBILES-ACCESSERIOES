@@ -1,0 +1,1821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BUTT MOBILE & ACCESSORIES | Pakistan's #1 Smart Mobile & Tech Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --daraz-orange: #f85606;
+      --daraz-orange-dark: #d04300;
+      --obsidian: #07070b;
+      --obsidian-card: #101018;
+      --obsidian-elevated: #171724;
+      --gold-1: #bf953f;
+      --gold-2: #fcf6ba;
+      --gold-3: #b38728;
+      --gold-4: #fbf5b7;
+      --gold-5: #aa771c;
+      --gold-grad: linear-gradient(135deg, #bf953f 0%, #fcf6ba 35%, #b38728 65%, #fbf5b7 85%, #aa771c 100%);
+      --gold-border: rgba(252, 246, 186, 0.28);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --success: #10b981;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--obsidian);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(248, 86, 6, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(191, 149, 63, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(252, 246, 186, 0.06) 0%, transparent 50%);
+      color: var(--text-main);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Pointer Click Ripple Animation */
+    .ripple-dot {
+      position: fixed;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0);
+      background: radial-gradient(circle, rgba(252, 246, 186, 0.85) 0%, rgba(248, 86, 6, 0.45) 55%, transparent 75%);
+      box-shadow: 0 0 18px rgba(252, 246, 186, 0.6);
+      animation: rippleOut 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      z-index: 99999;
+    }
+    @keyframes rippleOut {
+      to {
+        transform: translate(-50%, -50%) scale(3.6);
+        opacity: 0;
+      }
+    }
+
+    /* Gold Shimmer Text & Utilities */
+    .gold-text {
+      background: var(--gold-grad);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: goldShineText 4s linear infinite;
+    }
+    @keyframes goldShineText {
+      to { background-position: 200% center; }
+    }
+
+    /* Top Marquee Announcement Bar */
+    .top-marquee {
+      background: linear-gradient(90deg, #09090e, #1e1608, #09090e);
+      border-bottom: 1px solid rgba(252, 246, 186, 0.22);
+      padding: 6px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      font-size: 12px;
+      font-weight: 600;
+      color: #fcf6ba;
+      position: relative;
+      z-index: 1001;
+    }
+    .marquee-track {
+      display: inline-block;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    .marquee-track span {
+      margin: 0 26px;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* HEADER WITH DARK GOLDEN SHINING AI BEAM & GLOW BORDER */
+    header.main-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: linear-gradient(135deg, rgba(16, 13, 10, 0.96) 0%, rgba(28, 17, 7, 0.96) 50%, rgba(12, 12, 18, 0.97) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      overflow: hidden;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.75);
+    }
+
+    header.main-header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 75%;
+      height: 100%;
+      background: linear-gradient(115deg, transparent 0%, rgba(252, 246, 186, 0.08) 45%, rgba(248, 86, 6, 0.22) 50%, rgba(252, 246, 186, 0.08) 55%, transparent 100%);
+      transform: skewX(-25deg);
+      animation: headerBeam 5.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes headerBeam {
+      0% { left: -120%; }
+      55%, 100% { left: 160%; }
+    }
+
+    header.main-header::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, #f85606, #fcf6ba, #bf953f, #f85606, #fcf6ba);
+      background-size: 300% 100%;
+      animation: borderFlow 4s linear infinite;
+      box-shadow: 0 0 14px rgba(252, 246, 186, 0.7);
+    }
+    @keyframes borderFlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 300% 50%; }
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .brand-logo-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--gold-grad);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #09090b;
+      font-weight: 900;
+      font-size: 20px;
+      box-shadow: 0 0 20px rgba(191, 149, 63, 0.55);
+      border: 1px solid #fff;
+    }
+    .brand-title h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      line-height: 1.1;
+    }
+    .brand-title span {
+      display: block;
+      font-size: 10px;
+      color: #f85606;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+
+    /* Search Bar */
+    .search-wrapper {
+      flex: 1;
+      max-width: 600px;
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1.5px solid rgba(252, 246, 186, 0.35);
+      border-radius: 10px;
+      padding: 3px;
+      transition: all 0.3s ease;
+    }
+    .search-wrapper:focus-within {
+      border-color: #fcf6ba;
+      box-shadow: 0 0 18px rgba(252, 246, 186, 0.3);
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .search-wrapper input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #fff;
+      padding: 9px 14px;
+      font-size: 14px;
+    }
+    .search-wrapper input::placeholder {
+      color: #94a3b8;
+    }
+    .search-btn {
+      background: linear-gradient(135deg, #f85606, #ff7b29);
+      border: none;
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.2s;
+    }
+    .search-btn:active { transform: scale(0.96); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .icon-pill-btn {
+      position: relative;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(252, 246, 186, 0.28);
+      color: #fcf6ba;
+      padding: 9px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.25s ease;
+    }
+    .icon-pill-btn:hover {
+      background: rgba(252, 246, 186, 0.14);
+      box-shadow: 0 0 15px rgba(252, 246, 186, 0.28);
+      transform: translateY(-1px);
+    }
+    .cart-badge {
+      background: #f85606;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 999px;
+      min-width: 20px;
+      text-align: center;
+      box-shadow: 0 0 10px rgba(248, 86, 6, 0.7);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Hero Grid (Sidebar + Slider) */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .category-sidebar {
+      background: var(--obsidian-card);
+      border: 1px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+    .cat-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 9px;
+      color: #e2e8f0;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .cat-item:hover, .cat-item.active {
+      background: linear-gradient(90deg, rgba(248, 86, 6, 0.22), rgba(252, 246, 186, 0.14));
+      color: #fcf6ba;
+      border-left: 3px solid #f85606;
+    }
+
+    /* Promo Banner Carousel */
+    .hero-slider {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--gold-border);
+      min-height: 310px;
+      background: linear-gradient(135deg, #14100a, #1d1209, #0c0d14);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65);
+    }
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.6s ease;
+      background-size: cover;
+      background-position: center;
+    }
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .slide-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(7, 7, 11, 0.94) 0%, rgba(7, 7, 11, 0.72) 55%, rgba(7, 7, 11, 0.25) 100%);
+    }
+    .slide-content {
+      position: relative;
+      z-index: 2;
+      max-width: 520px;
+    }
+    .slide-tag {
+      display: inline-block;
+      background: var(--gold-grad);
+      color: #09090b;
+      font-weight: 800;
+      font-size: 11px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+    .slide-content h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+    .slide-content p {
+      font-size: 14px;
+      color: #cbd5e1;
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+    .cta-gold-btn {
+      background: var(--gold-grad);
+      color: #09090b;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(191, 149, 63, 0.45);
+      transition: transform 0.2s;
+    }
+    .cta-gold-btn:hover { transform: translateY(-2px); }
+
+    .slider-dots {
+      position: absolute;
+      bottom: 14px;
+      left: 32px;
+      z-index: 3;
+      display: flex;
+      gap: 8px;
+    }
+    .dot {
+      width: 24px;
+      height: 5px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .dot.active {
+      width: 38px;
+      background: #fcf6ba;
+      box-shadow: 0 0 10px #fcf6ba;
+    }
+
+    /* Mobile Category Pills */
+    .mobile-pills {
+      display: none;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .mobile-pills::-webkit-scrollbar { display: none; }
+    .pill-chip {
+      white-space: nowrap;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--obsidian-card);
+      border: 1px solid var(--gold-border);
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill-chip.active {
+      background: var(--gold-grad);
+      color: #09090b;
+      border-color: #fff;
+    }
+
+    /* Flash Sale Bar */
+    .flash-bar {
+      background: linear-gradient(135deg, #131118 0%, #1c130b 100%);
+      border: 1px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+    }
+    .flash-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .flash-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #f85606;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .countdown-boxes {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .time-box {
+      background: #f85606;
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 5px 9px;
+      border-radius: 6px;
+      min-width: 34px;
+      text-align: center;
+      box-shadow: 0 0 12px rgba(248, 86, 6, 0.5);
+    }
+
+    /* Product Grid */
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .section-heading h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .product-card {
+      position: relative;
+      background: linear-gradient(165deg, #13131d 0%, #0b0b11 100%);
+      border: 1px solid rgba(252, 246, 186, 0.18);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+      border-color: #fcf6ba;
+      box-shadow: 0 14px 32px rgba(191, 149, 63, 0.25);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      width: 100%;
+      height: 195px;
+      background: #181822;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+    .product-card:hover .card-img-wrap img {
+      transform: scale(1.07);
+    }
+
+    .discount-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: #f85606;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 6px;
+      z-index: 2;
+    }
+    .photo-count-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(7, 7, 11, 0.85);
+      border: 1px solid rgba(252, 246, 186, 0.4);
+      color: #fcf6ba;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+
+    .card-body {
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .card-cat {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #bf953f;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #f8fafc;
+      line-height: 1.35;
+      margin-bottom: 6px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .card-desc-snippet {
+      font-size: 11.5px;
+      color: #94a3b8;
+      line-height: 1.4;
+      margin-bottom: 10px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .price-row {
+      margin-top: auto;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .price-now {
+      font-size: 17px;
+      font-weight: 800;
+      color: #f85606;
+    }
+    .price-old {
+      font-size: 12px;
+      color: #64748b;
+      text-decoration: line-through;
+    }
+
+    .rating-stock {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #fbbf24;
+      margin-bottom: 10px;
+    }
+    .stock-bar-bg {
+      width: 100%;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 11px;
+    }
+    .stock-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #f85606, #fcf6ba);
+      border-radius: 99px;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .btn-cart {
+      background: rgba(252, 246, 186, 0.1);
+      border: 1px solid rgba(252, 246, 186, 0.35);
+      color: #fcf6ba;
+      padding: 8px 6px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-cart:hover {
+      background: rgba(252, 246, 186, 0.22);
+    }
+    .btn-buy-wa {
+      background: linear-gradient(135deg, #f85606, #d04300);
+      border: none;
+      color: #fff;
+      padding: 8px 6px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-buy-wa:hover {
+      filter: brightness(1.12);
+    }
+
+    /* FOOTER WITH ANIMATED GOLDEN/DARAZ SVG WAVES & NEON ORBS */
+    footer.site-footer {
+      position: relative;
+      background: linear-gradient(180deg, #09090e 0%, #120d07 60%, #050508 100%);
+      padding-top: 75px;
+      margin-top: 50px;
+      overflow: hidden;
+      border-top: 1px solid rgba(252, 246, 186, 0.25);
+    }
+
+    .footer-waves {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 68px;
+      overflow: hidden;
+      line-height: 0;
+    }
+    .footer-waves svg {
+      position: relative;
+      display: block;
+      width: calc(200% + 1.3px);
+      height: 68px;
+      animation: waveSlide 12s linear infinite;
+    }
+    @keyframes waveSlide {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .footer-orb {
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(248, 86, 6, 0.16), rgba(191, 149, 63, 0.08), transparent 70%);
+      filter: blur(25px);
+      animation: floatOrb 8s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    @keyframes floatOrb {
+      from { transform: translate(-20px, -10px); }
+      to { transform: translate(35px, 25px); }
+    }
+
+    .footer-grid {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 16px 32px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 26px;
+      position: relative;
+      z-index: 2;
+    }
+    .footer-col h4 {
+      font-family: 'Cinzel', serif;
+      font-size: 16px;
+      color: #fcf6ba;
+      margin-bottom: 12px;
+    }
+    .footer-col p, .footer-col li {
+      font-size: 13px;
+      color: #94a3b8;
+      line-height: 1.7;
+      list-style: none;
+    }
+    .bank-card-mini {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(252, 246, 186, 0.25);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: #e2e8f0;
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 16px;
+      text-align: center;
+      font-size: 12px;
+      color: #94a3b8;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1280px;
+      margin: 0 auto;
+      gap: 10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* MODALS & DRAWERS */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 3, 6, 0.85);
+      backdrop-filter: blur(10px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .gold-vault-modal {
+      width: 100%;
+      max-width: 760px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: radial-gradient(circle at top right, #261c0b 0%, #0d0d14 48%, #07070b 100%);
+      border: 2px solid transparent;
+      background-clip: padding-box;
+      position: relative;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 0 55px rgba(191, 149, 63, 0.38), inset 0 0 30px rgba(252, 246, 186, 0.07);
+    }
+    .gold-vault-modal::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: 21px;
+      background: var(--gold-grad);
+      background-size: 250% 250%;
+      animation: borderFlow 5s linear infinite;
+      z-index: -1;
+    }
+
+    .vault-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(252, 246, 186, 0.25);
+      margin-bottom: 18px;
+    }
+    .vault-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(252, 246, 186, 0.12);
+      border: 1px solid #fcf6ba;
+      color: #fcf6ba;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .form-group label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #fcf6ba;
+    }
+    .gold-input, .gold-select, .gold-textarea {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(252, 246, 186, 0.32);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+      transition: all 0.25s;
+    }
+    .gold-input:focus, .gold-select:focus, .gold-textarea:focus {
+      border-color: #fcf6ba;
+      box-shadow: 0 0 16px rgba(252, 246, 186, 0.25);
+    }
+    .gold-select option {
+      background: #101018;
+      color: #fff;
+    }
+
+    /* Multi-Photo Upload Dropzone */
+    .multi-upload-zone {
+      border: 2px dashed rgba(252, 246, 186, 0.55);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(191, 149, 63, 0.08), rgba(248, 86, 6, 0.06));
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-bottom: 14px;
+    }
+    .multi-upload-zone:hover {
+      background: linear-gradient(135deg, rgba(191, 149, 63, 0.16), rgba(248, 86, 6, 0.12));
+      border-color: #fcf6ba;
+      box-shadow: 0 0 24px rgba(252, 246, 186, 0.2);
+    }
+
+    .preview-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .preview-thumb {
+      position: relative;
+      height: 84px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid rgba(252, 246, 186, 0.3);
+    }
+    .preview-thumb.is-cover {
+      border-color: #fcf6ba;
+      box-shadow: 0 0 14px rgba(252, 246, 186, 0.6);
+    }
+    .preview-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .thumb-star {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      background: rgba(0, 0, 0, 0.78);
+      color: #fcf6ba;
+      border: none;
+      border-radius: 5px;
+      font-size: 11px;
+      padding: 2px 5px;
+      cursor: pointer;
+    }
+    .thumb-del {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      background: #ef4444;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      font-size: 11px;
+      padding: 2px 5px;
+      cursor: pointer;
+    }
+
+    /* Slide-out Cart Drawer */
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: -420px;
+      width: 100%;
+      max-width: 400px;
+      height: 100vh;
+      background: #0d0d14;
+      border-left: 1px solid var(--gold-border);
+      z-index: 2100;
+      display: flex;
+      flex-direction: column;
+      transition: right 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: -15px 0 40px rgba(0, 0, 0, 0.8);
+    }
+    .cart-drawer.open {
+      right: 0;
+    }
+    .cart-items-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+    }
+    .cart-row {
+      display: flex;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(252, 246, 186, 0.16);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+    .cart-row img {
+      width: 56px;
+      height: 56px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    /* Live Order Toast & Floating Buttons */
+    .live-toast {
+      position: fixed;
+      bottom: 82px;
+      left: 16px;
+      background: rgba(16, 16, 24, 0.94);
+      border: 1px solid var(--gold-border);
+      border-left: 4px solid #f85606;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 12px;
+      color: #f8fafc;
+      z-index: 1500;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.65);
+      transform: translateX(-130%);
+      transition: transform 0.45s ease;
+      max-width: 280px;
+    }
+    .live-toast.show {
+      transform: translateX(0);
+    }
+
+    .floating-wa {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 1500;
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 13px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 25px rgba(37, 211, 102, 0.45);
+    }
+
+    .floating-spin {
+      position: fixed;
+      bottom: 18px;
+      left: 18px;
+      z-index: 1500;
+      background: var(--gold-grad);
+      color: #09090b;
+      border: none;
+      padding: 11px 15px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(191, 149, 63, 0.5);
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .category-sidebar { display: none; }
+      .mobile-pills { display: flex; }
+      .header-inner { flex-wrap: wrap; }
+      .search-wrapper { order: 3; max-width: 100%; width: 100%; }
+      .form-grid { grid-template-columns: 1fr; }
+      .slide-content h2 { font-size: 22px; }
+      .hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Shimmering Marquee -->
+  <div class="top-marquee">
+    <div class="marquee-track">
+      <span>⚡ BUTT MOBILE &amp; ACCESSORIES — PAKISTAN'S #1 SMART MOBILE &amp; TECH STORE</span>
+      <span>🚚 NATIONWIDE CASH ON DELIVERY (LAHORE, KARACHI, ISLAMABAD, GUJRANWALA &amp; ALL PAKISTAN)</span>
+      <span>🏦 OFFICIAL PAYMENTS: MCB ISLAMIC BANK &amp; OPAY BANK ACCEPTED</span>
+      <span>📞 DIRECT WHATSAPP HELPLINE: 0302-8372072</span>
+      <span>⚡ BUTT MOBILE &amp; ACCESSORIES — PAKISTAN'S #1 SMART MOBILE &amp; TECH STORE</span>
+      <span>🚚 NATIONWIDE CASH ON DELIVERY (LAHORE, KARACHI, ISLAMABAD, GUJRANWALA &amp; ALL PAKISTAN)</span>
+    </div>
+  </div>
+
+  <!-- Sticky Animated Shimmer Header -->
+  <header class="main-header">
+    <div class="header-inner">
+      <div class="brand-box" onclick="filterByCategory('All')">
+        <div class="brand-logo-icon">BM</div>
+        <div class="brand-title">
+          <h1 class="gold-text">BUTT MOBILE</h1>
+          <span>&amp; ACCESSORIES</span>
+        </div>
+      </div>
+
+      <div class="search-wrapper">
+        <input type="text" id="searchInput" placeholder="Search iPhone, AirPods, Fast Chargers, Smart Watches..." oninput="renderProducts()" />
+        <button class="search-btn" onclick="renderProducts()">🔍 Search</button>
+      </div>
+
+      <div class="header-actions">
+        <button class="icon-pill-btn" onclick="openAdminGate()" title="Owner Admin Vault">
+          🔒 <span class="hide-sm">Owner Vault</span>
+        </button>
+        <button class="icon-pill-btn" onclick="toggleCart(true)">
+          🛒 Cart <span class="cart-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Mobile Category Chips -->
+    <div class="mobile-pills" id="mobilePills"></div>
+
+    <!-- Hero Section -->
+    <div class="hero-grid">
+      <aside class="category-sidebar" id="desktopSidebar"></aside>
+
+      <div class="hero-slider" id="heroSlider">
+        <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1616348436168-de43ad0db179?auto=format&fit=crop&w=1200&q=80');">
+          <div class="slide-overlay"></div>
+          <div class="slide-content">
+            <span class="slide-tag">✨ Golden AI Flagship Deals</span>
+            <h2>Premium Smartphones &amp; Pro Accessories</h2>
+            <p>100% Original PTA Approved Phones, MagSafe Chargers, ANC Earbuds &amp; Luxury Cases with Fast Delivery Across Pakistan.</p>
+            <button class="cta-gold-btn" onclick="document.getElementById('flashSection').scrollIntoView()">Shop Flash Deals ⚡</button>
+          </div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1200&q=80');">
+          <div class="slide-overlay"></div>
+          <div class="slide-content">
+            <span class="slide-tag">🎧 Bass &amp; ANC Studio</span>
+            <h2>Ultra Wireless Earbuds &amp; Smart Watches</h2>
+            <p>Crystal clear calling, 40-hour battery backup, and AMOLED Smart Watches at wholesale prices.</p>
+            <button class="cta-gold-btn" onclick="filterByCategory('Audio & Earbuds')">Explore Audio 🎵</button>
+          </div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=1200&q=80');">
+          <div class="slide-overlay"></div>
+          <div class="slide-content">
+            <span class="slide-tag">⚡ 65W / 120W GaN Turbo</span>
+            <h2>Original Fast Chargers &amp; Power Banks</h2>
+            <p>Protect your battery health with genuine PD Type-C adapters, braided cables &amp; 20,000mAh power banks.</p>
+            <button class="cta-gold-btn" onclick="filterByCategory('Chargers & Cables')">View Chargers 🔌</button>
+          </div>
+        </div>
+        <div class="slider-dots" id="sliderDots"></div>
+      </div>
+    </div>
+
+    <!-- Flash Sale Bar -->
+    <div class="flash-bar" id="flashSection">
+      <div class="flash-left">
+        <div class="flash-title">⚡ FLASH SALE</div>
+        <span style="font-size:13px; color:#cbd5e1; font-weight:600;">Ending in:</span>
+        <div class="countdown-boxes">
+          <div class="time-box" id="cdHours">05</div>:
+          <div class="time-box" id="cdMins">42</div>:
+          <div class="time-box" id="cdSecs">19</div>
+        </div>
+      </div>
+      <div style="font-size:12px; color:#fcf6ba; font-weight:700;">
+        ✅ Direct WhatsApp Order: 0302-8372072
+      </div>
+    </div>
+
+    <!-- Product Catalog -->
+    <div class="section-heading">
+      <h3 class="gold-text" id="catalogHeading">🔥 Just For You — Featured Collection</h3>
+      <span id="productTotalBadge" style="font-size:12px; color:#94a3b8; font-weight:700;">Showing 0 products</span>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-waves">
+      <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path d="M0,30 C300,90 600,0 900,60 C1050,90 1150,40 1200,30 L1200,120 L0,120 Z" fill="rgba(248, 86, 6, 0.14)"></path>
+        <path d="M0,55 C250,15 550,95 850,40 C1020,10 1130,70 1200,55 L1200,120 L0,120 Z" fill="rgba(252, 246, 186, 0.08)"></path>
+      </svg>
+    </div>
+    <div class="footer-orb" style="top: 40px; left: 10%;"></div>
+    <div class="footer-orb" style="bottom: 20px; right: 12%; animation-delay: 2s;"></div>
+
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4 class="gold-text">BUTT MOBILE &amp; ACCESSORIES</h4>
+        <p>Smartphones, audio gear, fast chargers, smart watches aur reliable mobile accessories ka bharosemand store.</p>
+        <p style="margin-top:8px;">📱 WhatsApp: <strong style="color:#fcf6ba;">0302-8372072</strong></p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Categories</h4>
+        <ul>
+          <li style="cursor:pointer;" onclick="filterByCategory('Smartphones')">• Smartphones &amp; Flagships</li>
+          <li style="cursor:pointer;" onclick="filterByCategory('Audio & Earbuds')">• Wireless Earbuds &amp; Audio</li>
+          <li style="cursor:pointer;" onclick="filterByCategory('Chargers & Cables')">• Fast Chargers &amp; Cables</li>
+          <li style="cursor:pointer;" onclick="filterByCategory('Smart Watches')">• Smart Watches &amp; Bands</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Official Payment Channels</h4>
+        <div class="bank-card-mini">🏦 <strong>MCB Islamic Bank</strong> — Direct Transfer Accepted</div>
+        <div class="bank-card-mini">💳 <strong>OPay Bank</strong> — Instant Digital Payment</div>
+        <div class="bank-card-mini">🚚 <strong>Cash on Delivery (COD)</strong> — All Over Pakistan</div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 Butt Mobile &amp; Accessories. All rights reserved.</span>
+      <span>Fast Nationwide Delivery • 100% Quality Checked</span>
+    </div>
+  </footer>
+
+  <!-- Slide-out Cart Drawer -->
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="vault-header" style="padding: 16px; margin-bottom: 0;">
+      <div>
+        <h3 class="gold-text" style="font-size: 18px;">🛒 Your Shopping Cart</h3>
+        <span id="cartSubtitle" style="font-size: 12px; color: #94a3b8;">0 items selected</span>
+      </div>
+      <button class="icon-pill-btn" onclick="toggleCart(false)">✕</button>
+    </div>
+
+    <div class="cart-items-list" id="cartItemsList"></div>
+
+    <div style="padding: 16px; border-top: 1px solid rgba(252, 246, 186, 0.25); background: #09090e;">
+      <div style="display:flex; justify-content:space-between; font-size:15px; font-weight:800; margin-bottom:12px;">
+        <span>Total Amount:</span>
+        <span style="color:#f85606;" id="cartTotalPrice">PKR 0</span>
+      </div>
+      <button class="btn-buy-wa" style="width:100%; padding:11px; font-size:13px;" onclick="checkoutWhatsApp()">
+        📲 Order via WhatsApp (0302-8372072)
+      </button>
+    </div>
+  </div>
+
+  <!-- Product Detail Modal -->
+  <div class="modal-backdrop" id="detailModal" onclick="if(event.target===this) closeDetailModal()">
+    <div class="gold-vault-modal" id="detailModalContent"></div>
+  </div>
+
+  <!-- Owner Admin Vault Modal -->
+  <div class="modal-backdrop" id="adminModal" onclick="if(event.target===this) closeAdminModal()">
+    <div class="gold-vault-modal">
+      <div class="vault-header">
+        <div>
+          <div class="vault-badge">👑 OWNER ADMIN VAULT</div>
+          <h3 class="gold-text" style="font-size: 20px;">Manage Store Products</h3>
+        </div>
+        <button class="icon-pill-btn" onclick="closeAdminModal()">✕</button>
+      </div>
+
+      <div id="adminLockView">
+        <div class="form-group">
+          <label>Enter Admin PIN (Default: 1234)</label>
+          <input type="password" id="adminPinInput" class="gold-input" placeholder="Enter PIN..." />
+        </div>
+        <button class="cta-gold-btn" onclick="unlockAdmin()">Unlock Vault 🔓</button>
+      </div>
+
+      <div id="adminStudioView" style="display:none;">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Product Title</label>
+            <input type="text" id="newProdTitle" class="gold-input" placeholder="e.g., iPhone 15 Pro Max PTA" />
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <select id="newProdCat" class="gold-select">
+              <option value="Smartphones">Smartphones</option>
+              <option value="Audio & Earbuds">Audio &amp; Earbuds</option>
+              <option value="Chargers & Cables">Chargers &amp; Cables</option>
+              <option value="Smart Watches">Smart Watches</option>
+              <option value="Cases & Protectors">Cases &amp; Protectors</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Sale Price (PKR)</label>
+            <input type="number" id="newProdPrice" class="gold-input" placeholder="e.g., 45000" />
+          </div>
+          <div class="form-group">
+            <label>Old Price (PKR - Optional)</label>
+            <input type="number" id="newProdOldPrice" class="gold-input" placeholder="e.g., 52000" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="newProdDesc" rows="2" class="gold-textarea" placeholder="Key specs, warranty, condition..."></textarea>
+        </div>
+
+        <input type="file" id="multiPhotoInput" accept="image/*" multiple style="display:none;" onchange="handlePhotoFiles(this.files)" />
+        <div class="multi-upload-zone" onclick="document.getElementById('multiPhotoInput').click()">
+          <div style="font-size:14px; font-weight:800; color:#fcf6ba;">📸 Click to Upload Product Photos (Multiple Supported)</div>
+          <div style="font-size:12px; color:#94a3b8; margin-top:4px;">First or starred photo acts as cover</div>
+        </div>
+
+        <div class="preview-strip" id="photoPreviewStrip"></div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px;">
+          <button class="cta-gold-btn" onclick="saveNewProduct()">➕ Publish Product</button>
+          <button class="icon-pill-btn" onclick="resetDemoProducts()">↺ Reset Default Items</button>
+        </div>
+
+        <div id="adminProductList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Spin Wheel Modal -->
+  <div class="modal-backdrop" id="spinModal" onclick="if(event.target===this) closeSpinModal()">
+    <div class="gold-vault-modal" style="max-width:440px; text-align:center;">
+      <div class="vault-header">
+        <h3 class="gold-text" style="font-size:18px;">🎡 Lucky Tech Spin</h3>
+        <button class="icon-pill-btn" onclick="closeSpinModal()">✕</button>
+      </div>
+      <p style="font-size:13px; color:#cbd5e1; margin-bottom:16px;">Spin to reveal a special shopping voucher code for your order!</p>
+      <div id="spinResultBox" style="padding:18px; border-radius:12px; background:rgba(252,246,186,0.08); border:1px solid var(--gold-border); font-size:16px; font-weight:800; color:#fcf6ba; margin-bottom:16px;">
+        Ready to Spin!
+      </div>
+      <button class="cta-gold-btn" onclick="runLuckySpin()">✨ Spin Now</button>
+    </div>
+  </div>
+
+  <!-- Live Toast & Floating Controls -->
+  <div class="live-toast" id="liveToast"></div>
+  <button class="floating-spin" onclick="openSpinModal()">🎡 Spin &amp; Win</button>
+  <a class="floating-wa" href="https://wa.me/923028372072?text=Assalam-o-Alaikum%20Butt%20Mobile%20%26%20Accessories%2C%20mujhe%20order%20karna%20hai." target="_blank" rel="noopener">
+    💬 WhatsApp Order
+  </a>
+
+  <script>
+    const WHATSAPP_NUMBER = "923028372072";
+    const ADMIN_PIN = "1234";
+    const CATEGORIES = [
+      { name: "All", icon: "🏠" },
+      { name: "Smartphones", icon: "📱" },
+      { name: "Audio & Earbuds", icon: "🎧" },
+      { name: "Chargers & Cables", icon: "⚡" },
+      { name: "Smart Watches", icon: "⌚" },
+      { name: "Cases & Protectors", icon: "🛡️" }
+    ];
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: "p1",
+        title: "Ultra ANC Pro Wireless Earbuds",
+        category: "Audio & Earbuds",
+        price: 4499,
+        oldPrice: 6500,
+        rating: "4.9",
+        sold: 148,
+        stockPct: 72,
+        desc: "Active Noise Cancellation, ENC clear calling, 36-hour battery backup & Type-C fast charge.",
+        images: [
+          "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?auto=format&fit=crop&w=800&q=80"
+        ]
+      },
+      {
+        id: "p2",
+        title: "65W GaN Fast Charger + Braided Cable",
+        category: "Chargers & Cables",
+        price: 2899,
+        oldPrice: 4200,
+        rating: "4.8",
+        sold: 215,
+        stockPct: 60,
+        desc: "Smart thermal protection, PD & QC 3.0 fast charging for phones, tablets & laptops.",
+        images: [
+          "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=800&q=80"
+        ]
+      },
+      {
+        id: "p3",
+        title: "AMOLED Series 9 Smart Watch",
+        category: "Smart Watches",
+        price: 6999,
+        oldPrice: 9500,
+        rating: "4.9",
+        sold: 94,
+        stockPct: 48,
+        desc: "Bluetooth calling, heart-rate & fitness tracking, interchangeable straps & smooth crown.",
+        images: [
+          "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=800&q=80"
+        ]
+      },
+      {
+        id: "p4",
+        title: "Flagship Smartphone Pro (Verified)",
+        category: "Smartphones",
+        price: 84500,
+        oldPrice: 92000,
+        rating: "5.0",
+        sold: 37,
+        stockPct: 35,
+        desc: "High refresh rate OLED display, pro camera system, battery health checked & full testing.",
+        images: [
+          "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80"
+        ]
+      },
+      {
+        id: "p5",
+        title: "MagSafe Armor Case + HD Glass",
+        category: "Cases & Protectors",
+        price: 1650,
+        oldPrice: 2400,
+        rating: "4.7",
+        sold: 310,
+        stockPct: 80,
+        desc: "Strong magnetic ring alignment, shock-absorbing corners & anti-fingerprint glass.",
+        images: [
+          "https://images.unsplash.com/photo-1601593346740-925612772716?auto=format&fit=crop&w=800&q=80"
+        ]
+      }
+    ];
+
+    let products = JSON.parse(localStorage.getItem("bm_products_v1") || "null") || DEFAULT_PRODUCTS;
+    let cart = JSON.parse(localStorage.getItem("bm_cart_v1") || "[]");
+    let activeCategory = "All";
+    let uploadedPhotos = [];
+    let coverPhotoIndex = 0;
+
+    // Click ripple effect
+    document.addEventListener("click", (e) => {
+      const dot = document.createElement("div");
+      dot.className = "ripple-dot";
+      dot.style.left = e.clientX + "px";
+      dot.style.top = e.clientY + "px";
+      document.body.appendChild(dot);
+      setTimeout(() => dot.remove(), 650);
+    });
+
+    function saveProducts() {
+      localStorage.setItem("bm_products_v1", JSON.stringify(products));
+    }
+    function saveCart() {
+      localStorage.setItem("bm_cart_v1", JSON.stringify(cart));
+      updateCartBadge();
+    }
+    function formatPKR(num) {
+      return "PKR " + Number(num || 0).toLocaleString("en-US");
+    }
+
+    function renderCategories() {
+      const sidebar = document.getElementById("desktopSidebar");
+      const pills = document.getElementById("mobilePills");
+      sidebar.innerHTML = CATEGORIES.map(c => `
+        <div class="cat-item ${activeCategory === c.name ? "active" : ""}" onclick="filterByCategory('${c.name}')">
+          <span>${c.icon} ${c.name}</span>
+          <span>›</span>
+        </div>
+      `).join("");
+
+      pills.innerHTML = CATEGORIES.map(c => `
+        <button class="pill-chip ${activeCategory === c.name ? "active" : ""}" onclick="filterByCategory('${c.name}')">
+          ${c.icon} ${c.name}
+        </button>
+      `).join("");
+    }
+
+    function filterByCategory(cat) {
+      activeCategory = cat;
+      document.getElementById("catalogHeading").textContent =
+        cat === "All" ? "🔥 Just For You — Featured Collection" : `✨ ${cat}`;
+      renderCategories();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const filtered = products.filter(p => {
+        const matchCat = activeCategory === "All" || p.category === activeCategory;
+        const matchText = !q ||
+          p.title.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          p.desc.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+
+      document.getElementById("productTotalBadge").textContent = `Showing ${filtered.length} product(s)`;
+      const grid = document.getElementById("productGrid");
+
+      if (!filtered.length) {
+        grid.innerHTML = `<p style="color:#94a3b8; grid-column:1/-1; text-align:center; padding:30px;">Koi matching product nahi mila.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const discount = p.oldPrice && p.oldPrice > p.price
+          ? Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100)
+          : 0;
+        const mainImg = (p.images && p.images[0]) || "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80";
+        return `
+          <div class="product-card">
+            <div class="card-img-wrap" onclick="openDetailModal('${p.id}')">
+              ${discount ? `<span class="discount-badge">-${discount}%</span>` : ""}
+              <img src="${mainImg}" alt="${p.title}" loading="lazy" />
+              ${p.images && p.images.length > 1 ? `<span class="photo-count-badge">📷 ${p.images.length}</span>` : ""}
+            </div>
+            <div class="card-body">
+              <div class="card-cat">${p.category}</div>
+              <div class="card-title" onclick="openDetailModal('${p.id}')">${p.title}</div>
+              <div class="card-desc-snippet">${p.desc}</div>
+              <div class="price-row">
+                <span class="price-now">${formatPKR(p.price)}</span>
+                ${p.oldPrice ? `<span class="price-old">${formatPKR(p.oldPrice)}</span>` : ""}
+              </div>
+              <div class="rating-stock">
+                <span>★ ${p.rating || "4.8"}</span>
+                <span style="color:#94a3b8;">${p.sold || 50} sold</span>
+              </div>
+              <div class="stock-bar-bg">
+                <div class="stock-bar-fill" style="width:${p.stockPct || 65}%"></div>
+              </div>
+              <div class="card-actions">
+                <button class="btn-cart" onclick="addToCart('${p.id}')">+ Cart</button>
+                <button class="btn-buy-wa" onclick="buySingleWhatsApp('${p.id}')">Buy Now</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function addToCart(id) {
+      const prod = products.find(x => x.id === id);
+      if (!prod) return;
+      const existing = cart.find(x => x.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          id: prod.id,
+          title: prod.title,
+          price: prod.price,
+          image: (prod.images && prod.images[0]) || "",
+          qty: 1
+        });
+      }
+      saveCart();
+      renderCartItems();
+      showToast(`🛒 "${prod.title}" cart mein add ho gaya!`);
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(x => x.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(x => x.id !== id);
+      }
+      saveCart();
+      renderCartItems();
+    }
+
+    function updateCartBadge() {
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("cartCount").textContent = totalQty;
+      document.getElementById("cartSubtitle").textContent = `${totalQty} item(s) selected`;
+    }
+
+    function renderCartItems() {
+      const list = document.getElementById("cartItemsList");
+      if (!cart.length) {
+        list.innerHTML = `<p style="color:#94a3b8; text-align:center; padding:30px;">Aap ka cart khali hai.</p>`;
+        document.getElementById("cartTotalPrice").textContent = formatPKR(0);
+        return;
+      }
+
+      let total = 0;
+      list.innerHTML = cart.map(item => {
+        total += item.price * item.qty;
+        return `
+          <div class="cart-row">
+            <img src="${item.image}" alt="${item.title}" />
+            <div style="flex:1;">
+              <div style="font-size:13px; font-weight:700;">${item.title}</div>
+              <div style="font-size:12px; color:#f85606; font-weight:700;">${formatPKR(item.price)}</div>
+              <div style="display:flex; align-items:center; gap:8px; margin-top:6px;">
+                <button class="btn-cart" style="padding:2px 8px;" onclick="changeQty('${item.id}', -1)">-</button>
+                <span style="font-size:12px; font-weight:700;">${item.qty}</span>
+                <button class="btn-cart" style="padding:2px 8px;" onclick="changeQty('${item.id}', 1)">+</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("cartTotalPrice").textContent = formatPKR(total);
+    }
+
+    function toggleCart(open) {
+      document.getElementById("cartDrawer").classList.toggle("open", open);
+      if (open) renderCartItems();
+    }
+
+    function buySingleWhatsApp(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      const msg = `Assalam-o-Alaikum Butt Mobile & Accessories,%0AMujhe yeh item order karna hai:%0A• *${encodeURIComponent(p.title)}* (${formatPKR(p.price)})`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+    }
+
+    function checkoutWhatsApp() {
+      if (!cart.length) return alert("Pehle cart mein koi item add karein.");
+      const lines = cart.map(i => `• ${i.title} x${i.qty} = ${formatPKR(i.price * i.qty)}`);
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const msg = `Assalam-o-Alaikum Butt Mobile & Accessories,%0AMera Order:%0A${encodeURIComponent(lines.join("\n"))}%0A*Total: ${encodeURIComponent(formatPKR(total))}*`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+    }
+
+    function openDetailModal(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      const imgs = p.images && p.images.length ? p.images : ["https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80"];
+      document.getElementById("detailModalContent").innerHTML = `
+        <div class="vault-header">
+          <div>
+            <div class="vault-badge">${p.category}</div>
+            <h3 class="gold-text" style="font-size:20px;">${p.title}</h3>
+          </div>
+          <button class="icon-pill-btn" onclick="closeDetailModal()">✕</button>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:10px; margin-bottom:14px;">
+          ${imgs.map(src => `<img src="${src}" alt="${p.title}" style="width:100%; height:170px; object-fit:cover; border-radius:10px; border:1px solid var(--gold-border);" />`).join("")}
+        </div>
+        <p style="font-size:14px; color:#cbd5e1; margin-bottom:14px; line-height:1.6;">${p.desc}</p>
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+          <div style="font-size:20px; font-weight:800; color:#f85606;">${formatPKR(p.price)}</div>
+          <div style="display:flex; gap:10px;">
+            <button class="btn-cart" style="padding:10px 16px;" onclick="addToCart('${p.id}'); closeDetailModal();">+ Add to Cart</button>
+            <button class="btn-buy-wa" style="padding:10px 18px;" onclick="buySingleWhatsApp('${p.id}')">Order on WhatsApp</button>
+          </div>
+        </div>
+      `;
+      document.getElementById("detailModal").classList.add("open");
+    }
+    function closeDetailModal() {
+      document.getElementById("detailModal").classList.remove("open");
+    }
+
+    // Admin Vault
+    function openAdminGate() {
+      document.getElementById("adminModal").classList.add("open");
+    }
+    function closeAdminModal() {
+      document.getElementById("adminModal").classList.remove("open");
+    }
+    function unlockAdmin() {
+      const pin = document.getElementById("adminPinInput").value.trim();
+      if (pin === ADMIN_PIN) {
+        document.getElementById("adminLockView").style.display = "none";
+        document.getElementById("adminStudioView").style.display = "block";
+        renderAdminList();
+      } else {
+        alert("Ghalat PIN! Default PIN 1234 hai.");
+      }
+    }
+
+    function handlePhotoFiles(files) {
+      Array.from(files || []).forEach(file => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          uploadedPhotos.push(e.target.result);
+          renderPhotoPreviews();
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderPhotoPreviews() {
+      const strip = document.getElementById("photoPreviewStrip");
+      strip.innerHTML = uploadedPhotos.map((src, idx) => `
+        <div class="preview-thumb ${idx === coverPhotoIndex ? "is-cover" : ""}">
+          <img src="${src}" alt="Preview" />
+          <button class="thumb-star" onclick="coverPhotoIndex=${idx}; renderPhotoPreviews();" title="Set Cover">★</button>
+          <button class="thumb-del" onclick="uploadedPhotos.splice(${idx},1); if(coverPhotoIndex>=uploadedPhotos.length) coverPhotoIndex=0; renderPhotoPreviews();" title="Remove">✕</button>
+        </div>
+      `).join("");
+    }
+
+    function saveNewProduct() {
+      const title = document.getElementById("newProdTitle").value.trim();
+      const category = document.getElementById("newProdCat").value;
+      const price = Number(document.getElementById("newProdPrice").value);
+      const oldPrice = Number(document.getElementById("newProdOldPrice").value) || 0;
+      const desc = document.getElementById("newProdDesc").value.trim() || "Original quality product from Butt Mobile & Accessories.";
+
+      if (!title || !price) {
+        return alert("Baraye meharbani Product Title aur Price likhein.");
+      }
+
+      let imgs = [...uploadedPhotos];
+      if (imgs.length && coverPhotoIndex > 0) {
+        const [cover] = imgs.splice(coverPhotoIndex, 1);
+        imgs.unshift(cover);
+      }
+      if (!imgs.length) {
+        imgs = ["https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80"];
+      }
+
+      products.unshift({
+        id: "p_" + Date.now(),
+        title,
+        category,
+        price,
+        oldPrice,
+        rating: "5.0",
+        sold: 1,
+        stockPct: 90,
+        desc,
+        images: imgs
+      });
+
+      saveProducts();
+      renderProducts();
+      renderAdminList();
+
+      document.getElementById("newProdTitle").value = "";
+      document.getElementById("newProdPrice").value = "";
+      document.getElementById("newProdOldPrice").value = "";
+      document.getElementById("newProdDesc").value = "";
+      uploadedPhotos = [];
+      coverPhotoIndex = 0;
+      renderPhotoPreviews();
+      showToast("✅ Naya product publish ho gaya!");
+    }
+
+    function deleteProduct(id) {
+      products = products.filter(p => p.id !== id);
+      saveProducts();
+      renderProducts();
+      renderAdminList();
+    }
+
+    function resetDemoProducts() {
+      products = [...DEFAULT_PRODUCTS];
+      saveProducts();
+      renderProducts();
+      renderAdminList();
+      showToast("↺ Default products restore ho gaye.");
+    }
+
+    function renderAdminList() {
+      const wrap = document.getElementById("adminProductList");
+      wrap.innerHTML = `<h4 style="color:#fcf6ba; margin-bottom:10px; font-size:14px;">Published Products (${products.length})</h4>` +
+        products.map(p => `
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 12px; border:1px solid rgba(252,246,186,0.2); border-radius:8px; margin-bottom:8px; font-size:13px;">
+            <span><strong>${p.title}</strong> — ${formatPKR(p.price)}</span>
+            <button style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:4px 9px; cursor:pointer; font-size:11px; font-weight:700;" onclick="deleteProduct('${p.id}')">Delete</button>
+          </div>
+        `).join("");
+    }
+
+    // Slider & Countdown
+    let slideIdx = 0;
+    function initSlider() {
+      const slides = document.querySelectorAll("#heroSlider .slide");
+      const dots = document.getElementById("sliderDots");
+      dots.innerHTML = Array.from(slides).map((_, i) =>
+        `<div class="dot ${i === 0 ? "active" : ""}" onclick="goSlide(${i})"></div>`
+      ).join("");
+      setInterval(() => goSlide((slideIdx + 1) % slides.length), 4500);
+    }
+    function goSlide(idx) {
+      const slides = document.querySelectorAll("#heroSlider .slide");
+      const dots = document.querySelectorAll("#sliderDots .dot");
+      slides[slideIdx].classList.remove("active");
+      dots[slideIdx]?.classList.remove("active");
+      slideIdx = idx;
+      slides[slideIdx].classList.add("active");
+      dots[slideIdx]?.classList.add("active");
+    }
+
+    function startCountdown() {
+      let totalSec = 5 * 3600 + 42 * 60 + 19;
+      setInterval(() => {
+        if (totalSec <= 0) totalSec = 86400;
+        totalSec--;
+        const h = String(Math.floor(totalSec / 3600)).padStart(2, "0");
+        const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+        const s = String(totalSec % 60).padStart(2, "0");
+        document.getElementById("cdHours").textContent = h;
+        document.getElementById("cdMins").textContent = m;
+        document.getElementById("cdSecs").textContent = s;
+      }, 1000);
+    }
+
+    // Spin & Toast
+    function openSpinModal() { document.getElementById("spinModal").classList.add("open"); }
+    function closeSpinModal() { document.getElementById("spinModal").classList.remove("open"); }
+    function runLuckySpin() {
+      const prizes = [
+        "🎉 Free Delivery Voucher: BUTTFREEDEL",
+        "⚡ Flat PKR 300 Off: BUTT300",
+        "🎧 Free Cable on Order above PKR 5,000!",
+        "🔥 10% Accessories Discount: BUTT10"
+      ];
+      const pick = prizes[Math.floor(Math.random() * prizes.length)];
+      document.getElementById("spinResultBox").textContent = pick;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("liveToast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 3000);
+    }
+
+    // Init
+    renderCategories();
+    renderProducts();
+    updateCartBadge();
+    initSlider();
+    startCountdown();
+  </script>
+</body>
+</html>
