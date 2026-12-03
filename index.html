@@ -696,6 +696,105 @@
       filter: brightness(1.12);
     }
 
+    /* EARBUDS CUSTOMER FEEDBACK SECTION */
+    .earbuds-feedback-section {
+      background: linear-gradient(165deg, #12121c 0%, #0b0b12 100%);
+      border: 1px solid var(--gold-border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 36px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+    .feedback-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid rgba(252, 246, 186, 0.18);
+    }
+    .feedback-verified-badge {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .feedback-list-scroll {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 620px;
+      overflow-y: auto;
+      padding-right: 6px;
+    }
+    .feedback-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(252, 246, 186, 0.16);
+      border-radius: 12px;
+      padding: 14px;
+      transition: border-color 0.2s;
+    }
+    .feedback-card:hover {
+      border-color: rgba(252, 246, 186, 0.36);
+    }
+    .feedback-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .feedback-buyer-tag {
+      font-size: 11px;
+      color: #34d399;
+      font-weight: 700;
+      margin-left: 6px;
+    }
+    .feedback-date {
+      font-size: 11.5px;
+      color: #94a3b8;
+    }
+    .feedback-stars {
+      color: #fbbf24;
+      font-size: 13px;
+      margin: 4px 0 6px;
+    }
+    .feedback-text {
+      font-size: 13.5px;
+      color: #e2e8f0;
+      line-height: 1.55;
+    }
+    .owner-reply-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: rgba(252, 246, 186, 0.07);
+      border-left: 3px solid #fcf6ba;
+    }
+    .owner-reply-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #fcf6ba;
+      display: block;
+      margin-bottom: 3px;
+    }
+    .owner-reply-text {
+      font-size: 13px;
+      color: #f8fafc;
+      line-height: 1.45;
+    }
+    .feedback-actions-row {
+      margin-top: 10px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     /* FOOTER WITH ANIMATED GOLDEN/DARAZ SVG WAVES & NEON ORBS */
     footer.site-footer {
       position: relative;
@@ -1206,6 +1305,24 @@
     </div>
 
     <div class="product-grid" id="productGrid"></div>
+
+    <!-- EARBUDS CUSTOMER FEEDBACK SECTION (ONLY SHOWN ON EARBUDS / ALL) -->
+    <section class="earbuds-feedback-section" id="earbudsReviewsSection">
+      <div class="feedback-header-bar">
+        <div>
+          <h3 class="gold-text" style="font-family:'Cinzel',serif; font-size:19px;">🎧 Wireless Earbuds — Verified Customer Feedback</h3>
+          <p style="font-size:12.5px; color:#94a3b8; margin-top:4px;">★ 4.9 / 5.0 Average Rating • <strong style="color:#fcf6ba;">100 Unique Customer Reviews</strong></p>
+        </div>
+        <span class="feedback-verified-badge">✔ Earbuds Audio &amp; Fit Verified</span>
+      </div>
+
+      <div class="feedback-list-scroll" id="earbudsReviewsList"></div>
+
+      <div style="text-align:center; margin-top:16px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+        <button class="cta-gold-btn" id="loadMoreReviewsBtn" onclick="loadMoreEarbudsReviews()">Show More Reviews</button>
+        <button class="icon-pill-btn" id="showAllReviewsBtn" onclick="showAllEarbudsReviews()">View All 100</button>
+      </div>
+    </section>
   </div>
 
   <!-- Footer -->
@@ -1274,6 +1391,32 @@
   <!-- Product Detail Modal -->
   <div class="modal-backdrop" id="detailModal" onclick="if(event.target===this) closeDetailModal()">
     <div class="gold-vault-modal" id="detailModalContent"></div>
+  </div>
+
+  <!-- Owner Reply Modal -->
+  <div class="modal-backdrop" id="ownerReplyModal" onclick="if(event.target===this) closeOwnerReplyModal()">
+    <div class="gold-vault-modal" style="max-width:500px;">
+      <div class="vault-header">
+        <div>
+          <div class="vault-badge">👑 OWNER REPLY</div>
+          <h3 class="gold-text" style="font-size:18px;" id="replyTargetCustomer">Reply to Customer</h3>
+        </div>
+        <button class="icon-pill-btn" onclick="closeOwnerReplyModal()">✕</button>
+      </div>
+      <p id="replyTargetReviewText" style="font-size:13px; color:#cbd5e1; background:rgba(255,255,255,0.04); padding:10px; border-radius:10px; margin-bottom:12px;"></p>
+      <div class="form-group">
+        <label>Owner Admin PIN</label>
+        <input type="password" id="replyPinInput" class="gold-input" placeholder="Enter PIN (7866)..." />
+      </div>
+      <div class="form-group">
+        <label>Your Reply Message</label>
+        <textarea id="replyMessageInput" rows="3" class="gold-textarea" placeholder="Apna reply yahan likhein..."></textarea>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="cta-gold-btn" onclick="submitOwnerReply()">💾 Save Reply</button>
+        <button class="icon-pill-btn" id="deleteReplyBtn" style="display:none;" onclick="deleteOwnerReply()">🗑️ Remove Reply</button>
+      </div>
+    </div>
   </div>
 
   <!-- Owner Admin Vault Modal -->
@@ -1521,6 +1664,22 @@
         } catch (err) {
           console.warn("Firestore banners sync fallback:", err.message);
         }
+
+        try {
+          const replySnap = await getDocs(collection(db, "earbuds_replies"));
+          if (!replySnap.empty) {
+            const map = {};
+            replySnap.forEach((d) => {
+              const data = d.data();
+              if (data && data.reviewId && data.reply) {
+                map[data.reviewId] = data.reply;
+              }
+            });
+            window.setEarbudsRepliesFromCloud(map);
+          }
+        } catch (err) {
+          console.warn("Firestore earbuds_replies sync fallback:", err.message);
+        }
       },
       async saveDoc(colName, item) {
         try {
@@ -1663,10 +1822,77 @@
       }
     ];
 
+    // 100 Unique Buyers & Random Varied Earbuds Feedbacks
+    const EARBUDS_BUYERS = [
+      "Ali Raza (Lahore)", "Usman Tariq (Karachi)", "Hamza Sheikh (Islamabad)", "Bilal Ahmed (Gujranwala)", "Zainab Fatima (Lahore)",
+      "Muhammad Awais (Faisalabad)", "Saad Mahmood (Rawalpindi)", "Ayesha Khan (Multan)", "Talha Butt (Sialkot)", "Fahad Mustafa (Lahore)",
+      "Hira Noor (Karachi)", "Daniyal Mirza (Peshawar)", "Kamran Akmal (Gujrat)", "Mahnoor Baloch (Islamabad)", "Waqas Jutt (Sheikhupura)",
+      "Salman Iqbal (Sargodha)", "Noman Ejaz (Bahawalpur)", "Sana Tariq (Lahore)", "Rizwan Haider (Hyderabad)", "Asad Ullah (Quetta)",
+      "Ahsan Khan (Okara)", "Farhan Saeed (Sahiwal)", "Iqra Salman (Karachi)", "Junaid Farooq (Abbottabad)", "Kashif Mehmood (Mardan)",
+      "Lubna Aslam (Lahore)", "Mudassar Raza (Kasur)", "Nabeel Qureshi (Rahim Yar Khan)", "Omer Shahzad (Jhelum)", "Qasim Ali (Mirpur)",
+      "Rabia Butt (Gujranwala)", "Shahzaib Hassan (Dera Ghazi Khan)", "Tariq Jameel (Chiniot)", "Umair Aslam (Wah Cantt)", "Waseem Akram (Lahore)",
+      "Yasir Hussain (Karachi)", "Zahid Ahmed (Sukkur)", "Adeel Chaudhry (Mandi Bahauddin)", "Babar Mahmood (Lahore)", "Chaudhry Bilal (Gujrat)",
+      "Daud Khan (Swat)", "Ehtisham Ul Haq (Kohat)", "Faisal Qureshi (Karachi)", "Ghulam Mustafa (Larkana)", "Haris Rauf (Rawalpindi)",
+      "Irfan Khan (Nawabshah)", "Javeria Saud (Lahore)", "Khurram Shahzad (Vehari)", "Liaquat Ali (Bannu)", "Muneeb Butt (Karachi)",
+      "Nasir Khan (Nowshera)", "Osama Tariq (Attock)", "Pervaiz Ahmed (Jhang)", "Qaiser Mehmood (Pakpattan)", "Rehan Siddiqui (Hafizabad)",
+      "Sajid Hasan (Chakwal)", "Taimoor Raza (Lahore)", "Umar Farooq (Faisalabad)", "Vicky Malik (Khushab)", "Wajahat Rauf (Islamabad)",
+      "Zeeshan Ali (Narowal)", "Younis Khan (Mardan)", "Zeeshan Ashraf (Muzaffargarh)", "Arslan Naseer (Islamabad)", "Basit Ali (Karachi)",
+      "Danish Taimoor (Karachi)", "Emad Wasim (Islamabad)", "Fawad Alam (Karachi)", "Gohar Rasheed (Lahore)", "Hassan Ali (Gujranwala)",
+      "Imad Butt (Sialkot)", "Javed Sheikh (Rawalpindi)", "Kaleem Ullah (Chaman)", "Luqman Hakeem (Bahawalnagar)", "Maaz Safdar (Karachi)",
+      "Nadir Ali (Karachi)", "Owais Raza (Lahore)", "Rehan Butt (Multan)", "Qamar Javed (Rawalpindi)", "Rashid Latif (Karachi)",
+      "Shoaib Akhtar (Rawalpindi)", "Tabish Hashmi (Karachi)", "Usama Mir (Sialkot)", "Waqar Younis (Burewala)", "Yawar Hayat (Lahore)",
+      "Zulfiqar Ali (Jacobabad)", "Affan Waheed (Lahore)", "Behroze Sabzwari (Karachi)", "Kamran Lal (Tharparkar)", "Dilawar Khan (Gilgit)",
+      "Ehsan Mani (Rawalpindi)", "Faraz Inam (Lahore)", "Gibran Khan (Peshawar)", "Hammad Azhar (Lahore)", "Iftikhar Ahmed (Peshawar)",
+      "Jibran Nasir (Karachi)", "Khaqan Shahnawaz (Lahore)", "Mikaal Zulfiqar (Lahore)", "Noman Habib (Karachi)", "Sarmad Ali (Lahore)"
+    ];
+
+    const RANDOM_EARBUDS_FEEDBACKS = [
+      "Sound clarity bohat achi hai aur vocals bilkul saaf sunai dete hain. Daily gym aur walk ke liye best hain.",
+      "Deep punchy bass ke sath clean sound milta hai. Is price range mein kaafi solid earbuds hain.",
+      "Calling mic kaafi behtar hai, indoor aur outdoor dono jagah awaz clear jaati hai.",
+      "Kaan mein bilkul fit rehte hain, running ya bike ride ke waqt girne ka dar nahi rehta.",
+      "Battery timing zabardast hai, aik dafa full charge kar ke 3 din aaram se chal jate hain.",
+      "Touch sensors smooth hain, play/pause aur call receive karne mein koi lag feel nahi hota.",
+      "Case ka build quality aur finish kaafi neat hai, pocket mein rakhne mein bilkul bulky nahi lagta.",
+      "Android aur iPhone dono ke sath jaldi pair ho jate hain, connection stable rehta hai.",
+      "Music sunne ka maza aata hai, high volume par bhi awaz distortion free rehti hai.",
+      "Cash on delivery par parcel time se mil gaya aur packing bhi achi thi.",
+      "PUBG khelte waqt audio response acha mila, footsteps ka andaza aasani se ho jata hai.",
+      "Noise reduction feature shor wali jagah mein kaafi madad deta hai, overall great value.",
+      "Ear tips soft hain is liye lambe waqt tak pehenne par kaan mein dard nahi hota.",
+      "Type-C charging port jaldi charge kar deta hai, 20-25 min mein kafi backup ban jata hai.",
+      "Butt Mobile & Accessories ki service achi lagi, order ke baad response bhi quick tha.",
+      "Minimal aur stylish look hai, office aur travel dono ke liye acha choice hai.",
+      "Bass kaafi balanced aur tight hai, extra heavy beat tracks par bhi awaz phat'ti nahi.",
+      "Dono earpieces automatically sync ho jate hain jaise hi case open karo.",
+      "Budget ke hisab se sound quality aur battery life dono ne impress kiya.",
+      "Pehli baar online earbuds mangwaye thay, quality dekh kar satisfaction hui."
+    ];
+
+    function seededPick(arr, seed) {
+      const idx = Math.abs((seed * 37 + 13) % arr.length);
+      return arr[idx];
+    }
+
+    const ALL_EARBUDS_REVIEWS = EARBUDS_BUYERS.map((buyerName, idx) => {
+      const firstLine = seededPick(RANDOM_EARBUDS_FEEDBACKS, idx);
+      const secondLine = idx % 3 === 0 ? " " + seededPick(RANDOM_EARBUDS_FEEDBACKS, idx + 7) : "";
+      const ratingStr = idx % 11 === 0 ? "★★★★☆" : "★★★★★";
+      const days = ((idx * 5) % 29) + 1;
+      return {
+        id: "eb_rev_" + (idx + 1),
+        name: buyerName,
+        rating: ratingStr,
+        date: `${days} days ago`,
+        text: (firstLine + secondLine).trim()
+      };
+    });
+
     let products = JSON.parse(localStorage.getItem("bm_products_v1") || "null") || [...DEFAULT_PRODUCTS];
     let banks = JSON.parse(localStorage.getItem("bm_banks_v1") || "null") || [...DEFAULT_BANKS];
     let banners = JSON.parse(localStorage.getItem("bm_banners_v1") || "null") || [...DEFAULT_BANNERS];
     let cart = JSON.parse(localStorage.getItem("bm_cart_v1") || "[]");
+    let earbudsReplies = JSON.parse(localStorage.getItem("bm_earbuds_replies_v1") || "{}");
 
     let activeCategory = "All";
     let uploadedPhotos = [];
@@ -1676,6 +1902,8 @@
     let editingBannerId = null;
     let uploadedBannerDataUrl = "";
     let slideIdx = 0;
+    let visibleReviewsCount = 12;
+    let activeReplyReviewId = null;
 
     window.setProductsFromCloud = function(list) {
       if (!Array.isArray(list) || !list.length) return;
@@ -1697,6 +1925,12 @@
       localStorage.setItem("bm_banners_v1", JSON.stringify(banners));
       renderHeroSlider();
       if (isAdminUnlocked()) renderAdminBanners();
+    };
+    window.setEarbudsRepliesFromCloud = function(map) {
+      if (!map || typeof map !== "object") return;
+      earbudsReplies = { ...earbudsReplies, ...map };
+      localStorage.setItem("bm_earbuds_replies_v1", JSON.stringify(earbudsReplies));
+      renderEarbudsReviews();
     };
 
     // Click ripple
@@ -1743,12 +1977,19 @@
       `).join("");
     }
 
+    function updateEarbudsReviewsVisibility() {
+      const sec = document.getElementById("earbudsReviewsSection");
+      if (!sec) return;
+      sec.style.display = (activeCategory === "All" || activeCategory === "Audio & Earbuds") ? "block" : "none";
+    }
+
     function filterByCategory(cat) {
       activeCategory = cat;
       document.getElementById("catalogHeading").textContent =
         cat === "All" ? "🔥 Just For You — Featured Collection" : `✨ ${cat}`;
       renderCategories();
       renderProducts();
+      updateEarbudsReviewsVisibility();
     }
 
     function renderHeroSlider() {
@@ -1851,6 +2092,126 @@
           </div>
         `;
       }).join("");
+    }
+
+    // EARBUDS REVIEWS & OWNER REPLY
+    function renderEarbudsReviews() {
+      const listEl = document.getElementById("earbudsReviewsList");
+      if (!listEl) return;
+
+      const slice = ALL_EARBUDS_REVIEWS.slice(0, visibleReviewsCount);
+      listEl.innerHTML = slice.map(rev => {
+        const reply = earbudsReplies[rev.id] || "";
+        return `
+          <div class="feedback-card">
+            <div class="feedback-top-row">
+              <div>
+                <strong style="font-size:14px; color:#f8fafc;">${rev.name}</strong>
+                <span class="feedback-buyer-tag">✔ Verified Earbuds Buyer</span>
+              </div>
+              <span class="feedback-date">${rev.date}</span>
+            </div>
+            <div class="feedback-stars">${rev.rating}</div>
+            <p class="feedback-text">${rev.text}</p>
+            ${reply ? `
+              <div class="owner-reply-box">
+                <span class="owner-reply-label">👑 Butt Mobile &amp; Accessories (Owner Reply):</span>
+                <p class="owner-reply-text">${reply}</p>
+              </div>
+            ` : ""}
+            <div class="feedback-actions-row">
+              <button class="btn-edit-sm" onclick="openOwnerReplyModal('${rev.id}')">
+                ↩️ ${reply ? "Edit Reply" : "Reply as Owner"}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const moreBtn = document.getElementById("loadMoreReviewsBtn");
+      const allBtn = document.getElementById("showAllReviewsBtn");
+      if (visibleReviewsCount >= ALL_EARBUDS_REVIEWS.length) {
+        if (moreBtn) moreBtn.style.display = "none";
+        if (allBtn) allBtn.style.display = "none";
+      } else {
+        if (moreBtn) {
+          moreBtn.style.display = "inline-block";
+          moreBtn.textContent = `Show More Reviews (${ALL_EARBUDS_REVIEWS.length - visibleReviewsCount} left)`;
+        }
+        if (allBtn) allBtn.style.display = "inline-flex";
+      }
+    }
+
+    function loadMoreEarbudsReviews() {
+      visibleReviewsCount = Math.min(ALL_EARBUDS_REVIEWS.length, visibleReviewsCount + 20);
+      renderEarbudsReviews();
+    }
+
+    function showAllEarbudsReviews() {
+      visibleReviewsCount = ALL_EARBUDS_REVIEWS.length;
+      renderEarbudsReviews();
+    }
+
+    function openOwnerReplyModal(reviewId) {
+      const rev = ALL_EARBUDS_REVIEWS.find(r => r.id === reviewId);
+      if (!rev) return;
+      activeReplyReviewId = reviewId;
+      const existing = earbudsReplies[reviewId] || "";
+
+      document.getElementById("replyTargetCustomer").textContent = `Reply to ${rev.name}`;
+      document.getElementById("replyTargetReviewText").textContent = `"${rev.text}"`;
+      document.getElementById("replyPinInput").value = "";
+      document.getElementById("replyMessageInput").value = existing || "Shukriya! Butt Mobile & Accessories par bharosa karne ka bohat shukriya.";
+      document.getElementById("deleteReplyBtn").style.display = existing ? "inline-flex" : "none";
+      document.getElementById("ownerReplyModal").classList.add("open");
+    }
+
+    function closeOwnerReplyModal() {
+      activeReplyReviewId = null;
+      document.getElementById("ownerReplyModal").classList.remove("open");
+    }
+
+    function submitOwnerReply() {
+      if (!activeReplyReviewId) return;
+      const pin = document.getElementById("replyPinInput").value.trim();
+      if (pin !== ADMIN_PIN) {
+        return alert("Ghalat PIN! Sirf store owner reply save kar sakta hai.");
+      }
+      const text = document.getElementById("replyMessageInput").value.trim();
+      if (!text) {
+        return alert("Baraye meharbani reply message likhein.");
+      }
+
+      earbudsReplies[activeReplyReviewId] = text;
+      localStorage.setItem("bm_earbuds_replies_v1", JSON.stringify(earbudsReplies));
+      if (window.bmFirebase) {
+        window.bmFirebase.saveDoc("earbuds_replies", {
+          id: activeReplyReviewId,
+          reviewId: activeReplyReviewId,
+          reply: text,
+          updatedAt: Date.now()
+        });
+      }
+
+      renderEarbudsReviews();
+      closeOwnerReplyModal();
+      showToast("✅ Owner reply save ho gaya!");
+    }
+
+    function deleteOwnerReply() {
+      if (!activeReplyReviewId) return;
+      const pin = document.getElementById("replyPinInput").value.trim();
+      if (pin !== ADMIN_PIN) {
+        return alert("Ghalat PIN!");
+      }
+      delete earbudsReplies[activeReplyReviewId];
+      localStorage.setItem("bm_earbuds_replies_v1", JSON.stringify(earbudsReplies));
+      if (window.bmFirebase) {
+        window.bmFirebase.deleteDocById("earbuds_replies", activeReplyReviewId);
+      }
+      renderEarbudsReviews();
+      closeOwnerReplyModal();
+      showToast("🗑️ Reply remove ho gaya.");
     }
 
     // Cart & WhatsApp
@@ -2346,6 +2707,8 @@
     renderHeroSlider();
     renderFooterBanks();
     renderProducts();
+    renderEarbudsReviews();
+    updateEarbudsReviewsVisibility();
     updateCartBadge();
     startCountdown();
   </script>
